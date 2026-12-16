@@ -65,7 +65,7 @@ node tests/browser/stage2-acceptance.mjs
 
 这里的“正反例/边界”主要覆盖代表性规则与契约；不是形式化证明，也不表示每条规则都另写了穷举输入。`tests/stage3.test.mjs` 是实际可审计来源。
 
-**仓库门禁**：最终执行 `node tools/validate-repo.mjs` → exit 0，41 项任务状态为 `todo=21, review=16, done=4, blocked=0`，S1=done、S2=review、S3=review、S4–S6=pending；6 个阶段/4 位成员引用与 22 个 Markdown 的 154 个本地链接均通过。原始记录见 [stage3-repo-validation.txt](logs/stage3-repo-validation.txt)。门禁首次发现两处文档相对链接错误，已改正后复跑通过；此脚本不运行应用测试，应用结果以第 1–4 节为准。
+**仓库门禁**：最终执行 `node tools/validate-repo.mjs` → exit 0，41 项任务状态为 `todo=21, review=16, done=4, blocked=0`，S1=done、S2=review、S3=review、S4–S6=pending；6 个阶段/4 位成员引用与 22 个 Markdown 的 156 个本地链接均通过。原始记录见 [stage3-repo-validation.txt](logs/stage3-repo-validation.txt)。门禁首次发现两处文档相对链接错误，已改正后复跑通过；此脚本不运行应用测试，应用结果以第 1–4 节为准。
 
 ## 4. L3 真实浏览器验收（最终复跑）
 
@@ -120,4 +120,8 @@ node tests/browser/stage2-acceptance.mjs
 
 ## 8. 发布附记
 
-待阶段 3 提交推送到 `main` 并核实 Pages 传播后回填真实提交、HTTP、版本与线上截图；此节未填之前，本证据仅证明本地实现与验收。
+- **发布提交**：`dd1c6d05d1a4a7d3139e8407f4840ef77157c6e2`（`feat(stage3): add explainable rules, scoring and candidate assistance`），已推送 `origin/main`，本地 HEAD 与远端跟踪 ref 一致。此提交之后的本证据附记/截图属于发布后证据补录，不改变应用代码；应用发布仍以该提交为准。
+- **Pages 部署**：GitHub Actions `pages build and deployment` run `49837748277`，`head_sha=dd1c6d05…`，2026-12-16 15:50:04 UTC（23:50:04 Asia/Shanghai）`completed/success`。
+- **在线入口**：<https://yh111-svg.github.io/dazuoye/>。部署完成后用 Node `fetch`（带 cache-busting）实际核对：首页 HTTP 200、5978 字符、包含 `sec-diagnostics`；`src/app.mjs` HTTP 200、50248 字符、包含版本 `0.3.0`；`src/core/generate.mjs` HTTP 200。
+- **线上真实浏览器复验**：将阶段 3 验收脚本的 `ZHIJU_URL` 指向线上入口，真实无头 Edge/CDP 跑完全部 **7 步通过，exit 0**；仍观察默认 0 硬错误/4 建议、79.14、四候选 85.91/85.81/79.36/79.14，并实际应用/撤销/硬错误阻断/390×844 候选操作。记录：[stage3-online-browser.txt](logs/stage3-online-browser.txt)；线上实拍：[stage3-online.png](assets/stage3-online.png)（1600×950，内容哈希与本地 `stage3-desktop.png` 相同）。
+- **仍然保留的边界**：线上复验只覆盖本次 7 步与当前静态托管环境；未宣称公网多用户并发/压力、其他浏览器或移动真机；阶段 2/3 的 16 项任务仍为 `review`，需各责任人人工复核。
