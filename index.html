@@ -29,6 +29,7 @@
     <div class="divider"></div>
     <button class="btn active" id="btn-grid" title="网格吸附">⌗ 吸附</button>
     <button class="btn" id="btn-autolayout" title="按房间类型自动布置家具">✨ 智能布局</button>
+    <button class="btn" id="btn-advisor" title="查看规则诊断、透明评分与优化候选">🧭 方案优化</button>
     <div class="spacer"></div>
     <button class="btn" id="btn-demo" title="载入示例户型">🏡 示例户型</button>
     <button class="btn" id="btn-export" title="导出平面图 PNG">⬇ 导出图片</button>
@@ -100,6 +101,18 @@
         <div id="plan-error" class="plan-error" role="alert" hidden></div>
         <div class="plan-note">名称最长 80 个字符；预算可留空，非负整数且不超过 1 亿元。偏好用于后续方案比较。</div>
       </div>
+    </div>
+    <div class="sec advisor-sec" id="sec-diagnostics">
+      <h3>规则诊断 <span class="cnt" id="diagnostic-count">…</span></h3>
+      <div id="diagnostics" aria-live="polite"></div>
+    </div>
+    <div class="sec advisor-sec" id="sec-scorecard">
+      <h3>透明评分卡 <span class="cnt">可复算</span></h3>
+      <div id="scorecard"></div>
+    </div>
+    <div class="sec advisor-sec" id="sec-candidates">
+      <h3>方案优化候选 <span class="cnt" id="candidate-count">…</span></h3>
+      <div id="candidates"></div>
     </div>
     <div class="sec" id="sec-props">
       <h3>属性</h3>

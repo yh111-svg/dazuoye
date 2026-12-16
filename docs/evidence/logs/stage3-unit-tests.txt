@@ -1,0 +1,38 @@
+﻿✔ catalog: 27 furniture, 15 devices, 8 rooms; keys match types; legacy snapshot counts (1.4332ms)
+✔ schema v2: valid document is normalized, display fields corrected, not mutated (2.2795ms)
+✔ schema v2: top-level contract, budget boundaries, priorities and names (1.4512ms)
+✔ schema v2: malformed rooms are rejected with path-specific errors (2.3868ms)
+✔ schema v2: furniture and device field constraints (0.8344ms)
+✔ migration: raw old storage and version:1 exports preserve geometry and prices (1.2914ms)
+✔ import parsing and serialization: round trip, invalid JSON, unknown/suffixed fields (1.2497ms)
+✔ storage: valid v2 saves only to new key; failures are explicit and non-writing (0.9653ms)
+✔ storage: read order, legacy is read-only, corrupt records preserved and rejected (0.7627ms)
+✔ geometry: round trips, rotation-aware bounds and hit helpers (0.8007ms)
+✔ random: deterministic, seed-sensitive, uniform range (0.5828ms)
+✔ plan form: controlled budget/name parsing matches the v2 contract (31.9081ms)
+✔ 规则目录：版本、数量、唯一性、软硬分类与启发式声明完整 (4.2877ms)
+✔ 校验器：真实示例零硬错误四项软建议，返回排序稳定、可读且不修改输入 (22.5126ms)
+✔ H-GEO-01：房间实质重叠报硬错误，小于等于 0.02 m 只是贴边容差 (0.6381ms)
+✔ H-GEO-02：越界与旋转后外包盒超界报错，边界容差内仍可行 (0.7295ms)
+✔ H-GEO-03/H-GEO-04：设备点位越界、实体家具重叠；flat 家具与容差贴边不报硬冲突 (0.7452ms)
+✔ S-FURN-01 / S-LIGHT-01 / S-CONF / S-HUB：按房型和全屋覆盖逐项提醒 (0.5035ms)
+✔ S-CLEAR-01：只按非 flat 的保守占地代理计算，超过 0.58 才提示 (0.5489ms)
+✔ S-WET-01 与五项安全、照明、空调、窗帘规则可按真实 objectIds 解释 (3.892ms)
+✔ 预算仅作软偏好：超出一元提示且仍可行，等于预算不提示；规则不改输入或价格 (13.8714ms)
+✔ 评分：预算适配公式分段连续单调、无穷边界有限且低预算仍保持更便宜更高分 (0.5939ms)
+✔ 评分：公开权重每行和为 100，未设预算剔除并按剩余权重归一，明细可复算 (7.8965ms)
+✔ 评分：示例四维分可解释，舒适/安全覆盖缺项、空间与硬错误边界正确 (4.9089ms)
+✔ 生成器：确定性四候选只读、排名降序、schema 与硬约束保持、变更金额账实相符 (19.1339ms)
+✔ 生成器：四类候选语义可审计，舒适/安全补缺后相应维度提升，预算候选不乱删基础设备 (7.9886ms)
+✔ 生成器：更紧预算先撤可选家具/舒适设备但保留照明与防护点位；预算候选不重复已有改动 (6.2566ms)
+✔ 生成器：相同种子可复现、不同种子只改变新对象 ID/坐标，原文档 ID 稳定 (21.9769ms)
+✔ 生成器：优先级与目标预算显著影响推荐；预算、舒适、安全在典型设置各自首位 (102.0505ms)
+✔ 生成器：无房间、缺 schema 字段、原始硬冲突均明确拒绝且不编造候选 (2.2857ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 533.76

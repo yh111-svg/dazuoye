@@ -1,0 +1,8 @@
+tasks: 41 项；状态 todo=21，in_progress=0，review=16，done=4，blocked=0
+stages: S1=done，S2=review，S3=review，S4=pending，S5=pending，S6=pending
+tasks: 6 个阶段；4 位成员；ID/依赖/阶段/证据引用检查完成
+docs: 22 个Markdown文件；检查本地文件链接 154 个
+entry: index.html 6838 bytes
+OK：任务结构/引用与文档本地链接全部通过（此脚本不运行应用测试）。
+
+validator_exit=0

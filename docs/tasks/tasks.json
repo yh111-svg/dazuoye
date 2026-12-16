@@ -18,7 +18,7 @@
   "stages": [
     {"id": "S1", "name": "项目启动、分工与基线发布", "status": "done", "window": "2026-12-16", "exit": "真实仓库、原样tag、可访问Pages、规格/架构/任务/协同与证据"},
     {"id": "S2", "name": "模块化与可靠性底座", "status": "review", "window": "2026-12-17—2026-12-22", "exit": "原生ES模块可运行、v1→v2迁移、防覆盖/可撤销、保存修复、基础测试"},
-    {"id": "S3", "name": "规则驱动的设计智能", "status": "pending", "window": "2026-12-23—2026-12-29", "exit": "规则库、硬软校验、透明评分、至少3个有区别候选、对比采纳与解释"},
+    {"id": "S3", "name": "规则驱动的设计智能", "status": "review", "window": "2026-12-16实现并自测（原计划2026-12-23—2026-12-29）", "exit": "规则库、硬软校验、透明评分、至少3个有区别候选、对比采纳与解释"},
     {"id": "S4", "name": "场景可执行性与交付闭环", "status": "pending", "window": "2026-12-30—2027-01-05", "exit": "房间级场景就绪度、预算约束一致、BOM CSV、离线报告"},
     {"id": "S5", "name": "全链路验证与正式上线", "status": "pending", "window": "2027-01-06—2027-01-09", "exit": "端到端回归与缺陷修复、指标对比、发布/回滚/Pages复核"},
     {"id": "S6", "name": "结题材料与答辩演练", "status": "pending", "window": "2027-01-06—答辩日", "exit": "个人报告、演示与问答、PPT/讲稿、黄篁主讲记录"}
@@ -103,52 +103,52 @@
       "acceptance": "四项出口均有实测；核心单测通过；浏览器旧主路径回归；已知缺陷如实列出；可回滚。", "evidence": ["docs/evidence/STG-02.md"]
     },
     {
-      "id": "S3-P1-01", "stage": "S3", "title": "建立规则元数据与几何/功能硬软校验", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
-      "reviewer": "何祉瑞（P4解释可读性）；乔铭宇（P0阈值裁决）", "status": "todo", "priority": "P0", "due": "2026-12-26",
-      "dependsOn": ["S2-P0-02"], "deliverables": ["docs/design/rules.md", "src/core/rules.mjs、validate.mjs", "tests/core/rules/**"],
-      "acceptance": "规则ID/严重度/适用对象/阈值出处和假设可追溯；输出符合ValidationIssue；错误对象引用真实存在；边界、旋转、重叠、通道/湿区等有正反例。", "evidence": []
+      "id": "S3-P1-01", "stage": "S3", "title": "建立规则元数据与几何/功能硬软校验", "role": "P1", "owner": "甘晨阳", "executor": "受项目组指令的AI协作助手（阶段3实现）；负责人复核待完成",
+      "reviewer": "何祉瑞（P4解释可读性）；乔铭宇（P0阈值裁决）", "status": "review", "priority": "P0", "due": "2026-12-26",
+      "dependsOn": ["S2-P0-02"], "deliverables": ["src/core/rules.mjs、validate.mjs", "tests/stage3.test.mjs", "docs/design/03-rules-scoring-candidates.md"],
+      "acceptance": "规则ID/严重度/适用对象/阈值出处和假设可追溯；输出符合ValidationIssue；错误对象引用真实存在；边界、旋转、重叠、通道/湿区等有正反例。", "evidence": ["docs/evidence/STG-03.md"]
     },
     {
-      "id": "S3-P1-02", "stage": "S3", "title": "实现透明评分卡与约束优先的评价", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
-      "reviewer": "黄篁（P4预算/场景口径复核）", "status": "todo", "priority": "P0", "due": "2026-12-27",
-      "dependsOn": ["S3-P1-01"], "deliverables": ["src/core/score.mjs", "各priority权重表/推导", "tests/core/score.test.mjs"],
-      "acceptance": "总分=公开权重的归一结果且0–100；硬约束失败不因高分变可行；不编造未评估维度；同分稳定排序；预算null单独处理。", "evidence": []
+      "id": "S3-P1-02", "stage": "S3", "title": "实现透明评分卡与约束优先的评价", "role": "P1", "owner": "甘晨阳", "executor": "受项目组指令的AI协作助手（阶段3实现）；负责人复核待完成",
+      "reviewer": "黄篁（P4预算/场景口径复核）", "status": "review", "priority": "P0", "due": "2026-12-27",
+      "dependsOn": ["S3-P1-01"], "deliverables": ["src/core/score.mjs", "四优先级权重/公式推导（设计文档§4）", "tests/stage3.test.mjs"],
+      "acceptance": "总分=公开权重的归一结果且0–100；硬约束失败不因高分变可行；不编造未评估维度；同分稳定排序；预算null单独处理。", "evidence": ["docs/evidence/STG-03.md", "docs/evidence/algorithms.md"]
     },
     {
-      "id": "S3-P1-03", "stage": "S3", "title": "生成确定性的差异化多候选并完成算法实验", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
-      "reviewer": "何祉瑞（P4可对比/可说明性）；乔铭宇（P0验收）", "status": "todo", "priority": "P0", "due": "2026-12-28",
-      "dependsOn": ["S3-P1-02"], "deliverables": ["src/core/generate.mjs", "tests/core/generate.test.mjs", "docs/evidence/algorithms.md"],
-      "acceptance": "固定输入/seed可复现；至少3候选在硬约束、布局或配置上有可测差异；预算/舒适/安全优先有可观察差别；不可行时如实报；分数/代价说明源自计算。", "evidence": []
+      "id": "S3-P1-03", "stage": "S3", "title": "生成确定性的差异化多候选并完成算法实验", "role": "P1", "owner": "甘晨阳", "executor": "受项目组指令的AI协作助手（阶段3实现）；负责人复核待完成",
+      "reviewer": "何祉瑞（P4可对比/可说明性）；乔铭宇（P0验收）", "status": "review", "priority": "P0", "due": "2026-12-28",
+      "dependsOn": ["S3-P1-02"], "deliverables": ["src/core/generate.mjs", "tests/stage3.test.mjs", "tools/stage3-experiment.mjs", "docs/evidence/algorithms.md", "docs/evidence/logs/stage3-experiment.txt"],
+      "acceptance": "固定输入/seed可复现；至少3候选在硬约束、布局或配置上有可测差异；预算/舒适/安全优先有可观察差别；不可行时如实报；分数/代价说明源自计算。", "evidence": ["docs/evidence/STG-03.md", "docs/evidence/algorithms.md"]
     },
     {
-      "id": "S3-P2-01", "stage": "S3", "title": "实现问题解释面板与2D对象高亮定位", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
-      "reviewer": "甘晨阳（P4字段含义核对）", "status": "todo", "priority": "P0", "due": "2026-12-27",
-      "dependsOn": ["S3-P1-01"], "deliverables": ["问题列表/严重度/建议渲染", "点击定位相关对象", "空/多问题状态"],
-      "acceptance": "UI不重算规则；刷新/移动后问题更新；错误/警告视觉与文案有区分；关联对象可定位；无问题时显示明确空态。", "evidence": []
+      "id": "S3-P2-01", "stage": "S3", "title": "实现问题解释面板与2D对象高亮定位", "role": "P2", "owner": "何祉瑞", "executor": "受项目组指令的AI协作助手（阶段3实现）；负责人复核待完成",
+      "reviewer": "甘晨阳（P4字段含义核对）", "status": "review", "priority": "P0", "due": "2026-12-27",
+      "dependsOn": ["S3-P1-01"], "deliverables": ["src/ui/advisor-view.mjs诊断渲染与2D定位接线", "tests/browser/stage3-acceptance.mjs", "docs/evidence/assets/stage3-locate-issue.png"],
+      "acceptance": "UI不重算规则；刷新/移动后问题更新；错误/警告视觉与文案有区分；关联对象可定位；无问题时显示明确空态。", "evidence": ["docs/evidence/STG-03.md"]
     },
     {
-      "id": "S3-P2-02", "stage": "S3", "title": "实现候选对比、查看、采纳/拒绝与撤销", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
-      "reviewer": "黄篁（P4端到端流程复核）", "status": "todo", "priority": "P0", "due": "2026-12-28",
-      "dependsOn": ["S3-P1-03"], "deliverables": ["候选卡/对比维度与差异", "采纳进入撤销栈、未采纳不改原档", "加载/生成/取消/过期候选状态"],
-      "acceptance": "取消不污染当前方案；采纳后2D/3D/预算/问题全部更新并可一键撤销；用户修改后旧候选不得误当当前方案；窄屏可操作。", "evidence": []
+      "id": "S3-P2-02", "stage": "S3", "title": "实现候选对比、查看、采纳/拒绝与撤销", "role": "P2", "owner": "何祉瑞", "executor": "受项目组指令的AI协作助手（阶段3实现）；负责人复核待完成",
+      "reviewer": "黄篁（P4端到端流程复核）", "status": "review", "priority": "P0", "due": "2026-12-28",
+      "dependsOn": ["S3-P1-03"], "deliverables": ["候选卡/评分维度/预算标签/差异明细", "src/app.mjs applyAdvisorCandidate事务与撤销", "tests/browser/stage3-acceptance.mjs", "stage3-budget-candidate/applied/mobile-candidates截图"],
+      "acceptance": "取消不污染当前方案；采纳后2D/3D/预算/问题全部更新并可一键撤销；用户修改后旧候选不得误当当前方案；窄屏可操作。", "evidence": ["docs/evidence/STG-03.md"]
     },
     {
-      "id": "S3-P3-01", "stage": "S3", "title": "复核候选价格/场景可解释字段的跨模块口径", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
-      "reviewer": "甘晨阳（P4计算对照）", "status": "todo", "priority": "P1", "due": "2026-12-27",
-      "dependsOn": ["S3-P1-02"], "deliverables": ["金额/设备类型/动作命名对照单", "跨模块问题清单"],
-      "acceptance": "总价与BOM口径一致；候选字段足够在阶段4映射为场景就绪度；问题有明确接口而不是UI猜测。", "evidence": []
+      "id": "S3-P3-01", "stage": "S3", "title": "复核候选价格/场景可解释字段的跨模块口径", "role": "P3", "owner": "黄篁", "executor": "受项目组指令的AI协作助手（阶段3实现）；负责人复核待完成",
+      "reviewer": "甘晨阳（P4计算对照）", "status": "review", "priority": "P1", "due": "2026-12-27",
+      "dependsOn": ["S3-P1-02"], "deliverables": ["docs/design/03-rules-scoring-candidates.md §6跨阶段口径", "docs/design/03-rules-scoring-review.md"],
+      "acceptance": "总价与BOM口径一致；候选字段足够在阶段4映射为场景就绪度；问题有明确接口而不是UI猜测。", "evidence": ["docs/evidence/STG-03.md"]
     },
     {
-      "id": "S3-P0-01", "stage": "S3", "title": "规则与评分口径评审、ADR与风险记录", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
-      "reviewer": "甘晨阳（P4数据复核）", "status": "todo", "priority": "P1", "due": "2026-12-28",
-      "dependsOn": ["S3-P1-01", "S3-P1-02"], "deliverables": ["规则/权重评审记录", "规则阈值与算法取舍ADR"],
-      "acceptance": "无来源的阈值标为启发式；不夸称标准认证；权重/策略变更受控并同步测试。", "evidence": []
+      "id": "S3-P0-01", "stage": "S3", "title": "规则与评分口径评审、ADR与风险记录", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（阶段3自检草案）；责任人复核待完成",
+      "reviewer": "甘晨阳（P4数据复核）", "status": "review", "priority": "P1", "due": "2026-12-28",
+      "dependsOn": ["S3-P1-01", "S3-P1-02"], "deliverables": ["docs/design/03-rules-scoring-review.md自查与待会签清单", "docs/design/adr/ADR-002-rules-scoring-deterministic-candidates.md", "docs/evidence/algorithms.md"],
+      "acceptance": "无来源的阈值标为启发式；不夸称标准认证；权重/策略变更受控并同步测试。", "evidence": ["docs/evidence/STG-03.md", "docs/evidence/algorithms.md"]
     },
     {
-      "id": "S3-P0-02", "stage": "S3", "title": "阶段3集成验收：从任务输入到采纳候选", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
-      "reviewer": "何祉瑞（P4独立演示复核）", "status": "todo", "priority": "P0", "due": "2026-12-29",
-      "dependsOn": ["S3-P2-01", "S3-P2-02", "S3-P3-01", "S3-P0-01"], "deliverables": ["STG-03证据与交接", "MVP演示路径"],
-      "acceptance": "用户修改priority/budget可观察候选变化；至少3个候选可比较；采纳/撤销/问题定位全通；没有将原型缺陷隐藏。", "evidence": []
+      "id": "S3-P0-02", "stage": "S3", "title": "阶段3集成验收：从任务输入到采纳候选", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（阶段3实现并自测）；责任人复核待完成",
+      "reviewer": "何祉瑞（P4独立演示复核）", "status": "review", "priority": "P0", "due": "2026-12-29",
+      "dependsOn": ["S3-P2-01", "S3-P2-02", "S3-P3-01", "S3-P0-01"], "deliverables": ["docs/evidence/STG-03.md", "docs/handoffs/2026-12-16-stage-03.md", "MVP演示路径与实际浏览器截图"],
+      "acceptance": "用户修改priority/budget可观察候选变化；至少3个候选可比较；采纳/撤销/问题定位全通；没有将原型缺陷隐藏。", "evidence": ["docs/evidence/STG-03.md"]
     },
     {
       "id": "S4-P3-01", "stage": "S4", "title": "实现房间级智能场景就绪度模块", "role": "P3", "owner": "黄篁", "executor": "待本人执行",

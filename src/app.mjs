@@ -12,7 +12,11 @@ import {
 } from './core/schema.mjs';
 import { saveDocument, loadDocument } from './core/storage.mjs';
 import { autoLayoutRoom } from './core/layout.mjs';
+import { validateDocument } from './core/validate.mjs';
+import { scoreDocument } from './core/score.mjs';
+import { generateCandidates } from './core/generate.mjs';
 import { parseBudgetInput, formatBudgetInput, validatePlanName, priorityLabel } from './ui/plan-form.mjs';
+import { renderDiagnostics, renderScorecard, renderCandidates } from './ui/advisor-view.mjs';
 import { createScene2D } from './render/scene2d.mjs';
 import { createScene3D } from './render/scene3d.mjs';
 import { rrPath } from './render/shapes2d.mjs';
@@ -37,6 +41,7 @@ let hIndex = -1;
 let storageWriteBlocked = false;
 let saveStatusKind = 'pending';
 const planErrors = { name: null, budget: null, priority: null };
+let latestAdvisor = null;
 
 const canvas = $('cv');
 const ctx = canvas.getContext('2d');
@@ -706,7 +711,93 @@ function renderBudget() {
   $('budget').innerHTML =
     '<div class="budget"><div class="row"><span>家具软装（' + state.items.length + ' 件）</span><b>¥' + furnCost.toLocaleString('zh-CN') + '</b></div><div class="row"><span>智能设备（' + state.devices.length + ' 个）</span><b>¥' + devCost.toLocaleString('zh-CN') + '</b></div>' + target + '<div class="total"><span>合计估算</span><b>¥' + total.toLocaleString('zh-CN') + '</b></div></div>';
 }
-function refreshRight() { renderProps(); renderStats(); renderScenes(); renderSuggestions(); renderBudget(); }
+
+/* ---------------- 规则诊断、透明评分与可撤销的候选应用 ---------------- */
+
+function computeAdvisor() {
+  const document = captureDocument();
+  const validation = validateDocument(document);
+  const evaluation = scoreDocument(document, { validation });
+  const generation = generateCandidates(document);
+  return { validation, evaluation, generation };
+}
+
+function renderAdvisor() {
+  // 诊断、评分、候选都取同一时刻的捕获文档；展示层永远不直接改 state。
+  latestAdvisor = computeAdvisor();
+  const { validation, evaluation, generation } = latestAdvisor;
+  $('diagnostic-count').textContent = validation.feasible
+    ? `${validation.counts.warning} 条建议`
+    : `${validation.counts.error} 项硬错误`;
+  $('diagnostic-count').className = 'cnt' + (validation.feasible ? '' : ' danger');
+  $('diagnostics').innerHTML = renderDiagnostics(validation);
+  $('scorecard').innerHTML = renderScorecard(evaluation);
+  $('candidates').innerHTML = renderCandidates(generation);
+  $('candidate-count').textContent = generation.ok ? `${generation.candidates.length} 个可比较方案` : '暂不可用';
+}
+
+function getAdvisorSnapshot() {
+  if (!latestAdvisor) return null;
+  const g = latestAdvisor.generation;
+  return structuredClone({
+    feasible: latestAdvisor.validation.feasible,
+    counts: latestAdvisor.validation.counts,
+    issues: latestAdvisor.validation.issues.map(({ id, ruleId, severity, title, message, suggestion, objectIds }) => ({ id, ruleId, severity, title, message, suggestion, objectIds })),
+    evaluation: latestAdvisor.evaluation,
+    generation: g.ok ? {
+      ok: g.ok, status: g.status, seed: g.seed, generatorVersion: g.generatorVersion,
+      candidates: g.candidates.map(c => ({
+        id: c.id, profile: c.profile, profileLabel: c.profileLabel, title: c.title, rank: c.rank,
+        score: c.evaluation.score, totalYuan: c.totalYuan, deltaYuan: c.deltaYuan,
+        withinBudget: c.withinBudget, scoreDeltaFromBase: c.scoreDeltaFromBase,
+        changes: c.changes.map(change => ({ action: change.action, name: change.name, roomId: change.roomId, deltaYuan: change.deltaYuan })),
+      })),
+      excluded: g.excluded,
+    } : { ok: false, status: g.status, reason: g.reason, errors: g.errors || [], candidates: [], excluded: [] },
+  });
+}
+
+function applyCandidate(profile) {
+  const candidate = latestAdvisor?.generation?.candidates?.find(entry => entry.profile === profile);
+  if (!candidate) { toast('该候选已失效，请按当前方案重新查看'); return; }
+  if (!candidate.changes.length) { toast('当前方案已是该候选，无需重复应用'); return; }
+  const label = candidate.profileLabel;
+  applyDocument(candidate.document);
+  syncPlanForm();
+  pushHistory();
+  const saved = saveLocal();
+  refreshRight(); render();
+  toast(`已应用「${label}」候选（${candidate.changes.length} 项改动），${saved ? '已保存' : '仅本次会话有效'}，可撤销`);
+}
+
+function locateAdvisorIssue(issueId) {
+  const issue = latestAdvisor?.validation?.issues?.find(entry => entry.id === issueId);
+  if (!issue || !issue.objectIds?.length) return;
+  const candidates = [
+    ...state.rooms.map(obj => ({ kind: 'room', obj })),
+    ...state.items.map(obj => ({ kind: 'furniture', obj })),
+    ...state.devices.map(obj => ({ kind: 'device', obj })),
+  ];
+  const target = issue.objectIds.map(id => candidates.find(entry => entry.obj.id === id)).find(Boolean);
+  if (!target) { toast('关联对象已不在当前方案中'); return; }
+  if (viewMode !== '2d') setViewMode('2d');
+  setTool('select');
+  selection = { kind: target.kind, id: target.obj.id };
+  const obj = target.obj;
+  const cx = target.kind === 'room' ? obj.x + obj.w / 2 : obj.x;
+  const cy = target.kind === 'room' ? obj.y + obj.h / 2 : obj.y;
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  const sx = (cx - view.x) * view.scale, sy = (cy - view.y) * view.scale;
+  if (sx < 30 || sx > W - 30 || sy < 30 || sy > H - 30) {
+    view.x = cx - W / (2 * view.scale);
+    view.y = cy - H / (2 * view.scale);
+  }
+  renderProps();
+  render();
+  toast(`已在 2D 中定位「${issue.title}」的关联对象`);
+}
+
+function refreshRight() { renderProps(); renderStats(); renderScenes(); renderSuggestions(); renderBudget(); renderAdvisor(); }
 
 /* ---------------- 方案名称 / 预算 / 目标偏好受控表单 ---------------- */
 
@@ -741,18 +832,18 @@ function initPlanForm() {
     const checked = parseBudgetInput(budgetEl.value);
     if (!checked.ok) { planErrors.budget = checked.error; budgetEl.setAttribute('aria-invalid', 'true'); updatePlanError(); return; }
     planErrors.budget = null; budgetEl.removeAttribute('aria-invalid'); updatePlanError();
-    state.brief.budgetYuan = checked.value; saveLocal(); renderBudget();
+    state.brief.budgetYuan = checked.value; saveLocal(); renderBudget(); renderAdvisor();
   });
   budgetEl.addEventListener('change', () => {
     const checked = parseBudgetInput(budgetEl.value);
     if (!checked.ok) { planErrors.budget = checked.error; budgetEl.setAttribute('aria-invalid', 'true'); updatePlanError(); return; }
     planErrors.budget = null; budgetEl.removeAttribute('aria-invalid'); budgetEl.value = formatBudgetInput(checked.value);
-    state.brief.budgetYuan = checked.value; updatePlanError(); pushHistory(); saveLocal(); renderBudget();
+    state.brief.budgetYuan = checked.value; updatePlanError(); pushHistory(); saveLocal(); renderBudget(); renderAdvisor();
   });
   priorityEl.addEventListener('change', () => {
     if (!PRIORITY_VALUES.includes(priorityEl.value)) { planErrors.priority = '请选择有效的目标偏好'; priorityEl.setAttribute('aria-invalid', 'true'); updatePlanError(); return; }
     planErrors.priority = null; priorityEl.removeAttribute('aria-invalid'); updatePlanError();
-    state.brief.priority = priorityEl.value; pushHistory(); saveLocal(); renderBudget();
+    state.brief.priority = priorityEl.value; pushHistory(); saveLocal(); renderBudget(); renderAdvisor();
   });
 }
 
@@ -855,6 +946,18 @@ function initEvents() {
     toast(state.grid ? '网格吸附已开启' : '网格吸附已关闭');
   });
   $('btn-autolayout').addEventListener('click', runAutoLayout);
+  $('btn-advisor').addEventListener('click', () => {
+    $('sec-candidates').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('已定位到当前方案的优化候选');
+  });
+  $('candidates').addEventListener('click', event => {
+    const button = event.target.closest('button[data-apply-profile]');
+    if (button && !button.disabled) applyCandidate(button.dataset.applyProfile);
+  });
+  $('diagnostics').addEventListener('click', event => {
+    const button = event.target.closest('button[data-locate-issue]');
+    if (button) locateAdvisorIssue(button.dataset.locateIssue);
+  });
   $('btn-demo').addEventListener('click', () => {
     if (!window.confirm('确定载入示例方案吗？当前方案将被替换，可通过“撤销”恢复。')) { toast('已取消载入示例'); return; }
     loadDemo(); toast('已载入示例户型（两室两厅一卫一书房），可撤销');
@@ -928,9 +1031,12 @@ function init() {
   updateUndoButtons();
   // getViewport 是只读观测口，供真实指针验收定位画布控制柄，不暴露可变状态。
   window.__zhiju = Object.freeze({
-    version: '0.2.0',
+    version: '0.3.0',
     getDocument: () => captureDocument(),
     getViewport: () => ({ ...view }),
+    getAdvisor: () => getAdvisorSnapshot(),
+    getSelection: () => selection ? { ...selection } : null,
+    getViewMode: () => viewMode,
   });
 }
 
