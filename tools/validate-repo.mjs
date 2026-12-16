@@ -40,8 +40,15 @@ if (data) {
   const stages = new Map((data.stages ?? []).map((s) => [s.id, s]));
   const ids = new Set();
   if (!Array.isArray(data.tasks) || tasks.length === 0) errors.push('tasks 为空或非数组');
+  const stageStatuses = new Set(['pending', 'in_progress', 'review', 'done']);
   for (const stage of stages.values()) {
-    if (!['done', 'pending'].includes(stage.status)) errors.push(`${stage.id} 阶段状态无效：${stage.status}`);
+    if (!stageStatuses.has(stage.status)) errors.push(`${stage.id} 阶段状态无效：${stage.status}`);
+    if (['review', 'done'].includes(stage.status)) {
+      const stageTasks = tasks.filter((t) => t.stage === stage.id);
+      if (!stageTasks.some((t) => ['review', 'done'].includes(t.status))) {
+        errors.push(`${stage.id} 已交付/待评审但没有任何对应任务证据`);
+      }
+    }
   }
   let previousStage = -1;
   for (const task of tasks) {
@@ -83,16 +90,16 @@ if (data) {
   };
   for (const id of ids) visit(id);
   for (const task of tasks) {
-    // 当前仅阶段1已经交付；非阶段1任务全部保留todo，防止把计划误写为实测完成。
-    if (task.stage !== 'S1' && task.status !== 'todo') errors.push(`${task.id} 非阶段1任务当前必须保持todo`);
     for (const evidence of task.evidence ?? []) {
       const target = path.resolve(root, evidence);
       if (!target.startsWith(root + path.sep) || !existsFile(target)) errors.push(`${task.id} 证据不存在：${evidence}`);
     }
-    if (task.status === 'done' && (!task.evidence || task.evidence.length === 0)) errors.push(`${task.id} 已完成但无证据`);
+    // done=已核验；review=已有实现/执行证据但等待责任人复核，二者都必须能指向实际证据。
+    if (['review', 'done'].includes(task.status) && (!task.evidence || task.evidence.length === 0)) errors.push(`${task.id} 已交付/待评审但无证据`);
   }
   const counts = Object.fromEntries([...statuses].map((s) => [s, tasks.filter((t) => t.status === s).length]));
   console.log(`tasks: ${tasks.length} 项；状态 ${Object.entries(counts).map(([k, v]) => `${k}=${v}`).join('，')}`);
+  console.log(`stages: ${[...stages.values()].map((s) => `${s.id}=${s.status}`).join('，')}`);
   console.log(`tasks: ${stages.size} 个阶段；${Object.keys(members).length} 位成员；ID/依赖/阶段/证据引用检查完成`);
 }
 
