@@ -1,0 +1,81 @@
+# 本地运行、部署与回滚
+
+> 主责：乔铭宇 P0（发布），黄篁 P3（部署/测试支撑）。2026-12-16 阶段 1 记录；后续模块化后仍保持静态托管。
+
+## 1. 环境与运行
+
+- 需要：现代桌面浏览器；本地运行建议 Python 3 或任意静态文件服务器。Node.js 仅跑纯模块测试/校验用（本机 v24.x）。**正式应用不需要 npm install、打包或 CDN。**
+- 仓库：`https://github.com/yh111-svg/dazuoye.git`；在成员自己的工作目录执行：
+
+```powershell
+git clone https://github.com/yh111-svg/dazuoye.git
+cd dazuoye
+python -m http.server 8080
+# 打开 http://localhost:8080/
+```
+
+- 阶段 1 的 v0.1.0 仍是单 HTML，可以无服务器打开；正式 ES 模块版本需要 HTTP（`file://` 的模块/跨源限制不保证），统一用本地服务器或 Pages。
+- 停止本地服务器用 Ctrl+C；不要将调试用的临时服务器/隧道当正式发布地址。
+
+## 2. 正式托管（当前已生效）
+
+- GitHub 仓库为 public；GitHub Pages 从 `main` 根目录发布，`html_url = https://yh111-svg.github.io/dazuoye/`。
+- `.nojekyll` 保持静态文件原样发布；不需要构建步骤。推送新 `main` 后 Pages 自动更新，尚未验证构建完成时不能宣称已上线。
+- 发布验收：实际请求线上 URL 返回 200，打开关键页面/截图，确认不是旧缓存错版；记录日期、目标提交、HTTP状态与截图。
+- 阶段 1 已确认：Pages 创建成功；匿名 GET 返回 HTTP 200；无头 Edge 线上截图成功，见 [证据](evidence/STG-01.md)。
+
+## 3. 推荐发布流程
+
+1. 在干净克隆或确认工作区无未提交的意外文件；`git status`、`git log --oneline -5`。
+2. 运行当前版本的全部测试与验收清单（阶段 2 起 `node --test`；浏览器/发布检查依任务）。
+3. 更新 CHANGELOG/发布说明/任务/证据，作者≠独立评审通过，P0 合入 `main`；不将已知失败或待审草案标正式版。
+4. 推送 `main`，观察 GitHub Actions/Pages 状态（若启用了工作流）或匿名请求线上；必要时等待几分钟并检查缓存参数。
+5. 成功后给版本 tag（例如课程交付版本由 P0 决定；阶段 1 仅已有基线 `v0.1.0`）。
+6. 在证据中记录：版本/提交范围、URL、环境、检查结果、已知限制。
+
+## 4. 回滚
+
+- 发布提交有回归：优先 `git revert <坏提交>` 生成新提交并推送，让历史可审计、可再次回滚；或恢复上一已验收 tag 对应内容后新提交。不要强推 `main`。
+- 紧急线上急救可用已验收 tag 的静态文件（GitHub Pages 前一个部署或本地静态服务器）支撑演示，并在复盘明确“这是备份版本”，不冒充新版本运行成功。
+- v0.1.0 基线永久可由 tag 访问；正式版继续保留该 tag，不重打、不移动。
+
+示例（将占位符换为真实已验收提交/版本）：
+
+```powershell
+git fetch origin
+git log --oneline --decorate -8
+git revert <bad-commit-sha>
+git push origin main
+# 若只是重新部署已验收基线：从 revert 提交发布，而不是改写历史
+```
+
+## 5. 健康检查与证据命令
+
+```powershell
+# 匿名访问线上
+$r = Invoke-WebRequest -Uri 'https://yh111-svg.github.io/dazuoye/' -UseBasicParsing -TimeoutSec 20
+"HTTP=$($r.StatusCode) bytes=$($r.RawContentLength)"
+
+# 重新查看已验收的基线 tag
+git show v0.1.0:index.html | Measure-Object -Line -Character
+```
+
+阶段 1 实际所用无头 Edge 截图命令（仅本机有 Edge 时；输出路径按成员环境调整）：
+
+```powershell
+& 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe' `
+  --headless=new --disable-gpu --no-first-run --hide-scrollbars `
+  --user-data-dir="$env:TEMP\zhiju-edge-stage1" --window-size=1440,900 `
+  --virtual-time-budget=3000 `
+  --screenshot="docs\evidence\assets\stage1-pages.png" `
+  'https://yh111-svg.github.io/dazuoye/'
+```
+
+Edge 可能输出与页面无关的浏览器内部导入器/任务管理器提示；需看截图与 HTTP 实际结果，不把无关 stderr 当页面故障，也不隐去真正失败。
+
+## 6. 安全边界
+
+- 不在仓库提交 GitHub/GCM token、cookie、私钥、飞书密钥或个人敏感数据；截图/日志先检查。
+- 本机凭据仅通过 git credential helper 使用，不将 `git credential fill` 输出到聊天/证据。收尾撤销不再需要的临时访问。
+- 静态站完全本地运行应用逻辑与原型的示例价；当前没有后端账户、真实智能设备凭证或网络采集。
+- 发布与回滚完成后，更新 [阶段交接](handoffs/2026-12-16-stage-01.md) / 后续证据；任何“已上线”只在页面可访问且内容正确时写。

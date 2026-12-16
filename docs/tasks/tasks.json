@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "project": "智居设计 Smart Home Studio",
+  "updatedAt": "2026-12-16",
+  "statusValues": ["todo", "in_progress", "review", "done", "blocked"],
+  "notes": [
+    "本文件是任务状态唯一真相；README/角色文档为提案概览。",
+    "owner 是负责该工作流的真实成员；executor 记录实际执行方式（本人或本人授权AI），不冒用其他成员名义。",
+    "外部成员任务初始均为 todo；只有本人或可核实授权记录才能转为 in_progress/review/done。",
+    "建议日期以2026-12-16启动的四个自然周安排；正式答辩日以老师通知为准。"
+  ],
+  "members": {
+    "乔铭宇": {"role": "P0", "title": "产品与架构主控、集成发布", "reportTrack": "需求工程、可解释架构、双协同治理"},
+    "甘晨阳": {"role": "P1", "title": "设计内核与算法", "reportTrack": "规则、评价与多目标优化"},
+    "何祉瑞": {"role": "P2", "title": "交互与可视化", "reportTrack": "面向非专业用户的可解释设计交互"},
+    "黄篁": {"role": "P3", "title": "平台与智能场景；课堂演讲人", "reportTrack": "场景可执行性、平台交付与课堂表达"}
+  },
+  "stages": [
+    {"id": "S1", "name": "项目启动、分工与基线发布", "status": "done", "window": "2026-12-16", "exit": "真实仓库、原样tag、可访问Pages、规格/架构/任务/协同与证据"},
+    {"id": "S2", "name": "模块化与可靠性底座", "status": "pending", "window": "2026-12-17—2026-12-22", "exit": "原生ES模块可运行、v1→v2迁移、防覆盖/可撤销、保存修复、基础测试"},
+    {"id": "S3", "name": "规则驱动的设计智能", "status": "pending", "window": "2026-12-23—2026-12-29", "exit": "规则库、硬软校验、透明评分、至少3个有区别候选、对比采纳与解释"},
+    {"id": "S4", "name": "场景可执行性与交付闭环", "status": "pending", "window": "2026-12-30—2027-01-05", "exit": "房间级场景就绪度、预算约束一致、BOM CSV、离线报告"},
+    {"id": "S5", "name": "全链路验证与正式上线", "status": "pending", "window": "2027-01-06—2027-01-09", "exit": "端到端回归与缺陷修复、指标对比、发布/回滚/Pages复核"},
+    {"id": "S6", "name": "结题材料与答辩演练", "status": "pending", "window": "2027-01-06—答辩日", "exit": "个人报告、演示与问答、PPT/讲稿、黄篁主讲记录"}
+  ],
+  "tasks": [
+    {
+      "id": "S1-P0-01", "stage": "S1", "title": "归档原始原型并发布公开基线", "role": "P0", "owner": "乔铭宇", "executor": "受乔铭宇授权的AI协作助手",
+      "reviewer": "乔铭宇（P0发布自检）", "status": "done", "priority": "P0", "due": "2026-12-16",
+      "dependsOn": [], "deliverables": ["公开仓库 main", "index.html 原样基线", "tag v0.1.0"],
+      "acceptance": "原件与入仓字节SHA-256一致；tag指向基线commit；远端可见。", "evidence": ["docs/evidence/STG-01.md"]
+    },
+    {
+      "id": "S1-P0-02", "stage": "S1", "title": "启用GitHub Pages并实测在线访问", "role": "P0", "owner": "乔铭宇", "executor": "受乔铭宇授权的AI协作助手",
+      "reviewer": "乔铭宇（P0发布自检）", "status": "done", "priority": "P0", "due": "2026-12-16",
+      "dependsOn": ["S1-P0-01"], "deliverables": ["Pages线上地址", "HTTP与截图证据"],
+      "acceptance": "GET返回200；无头Edge能加载并截图；非仅声称已部署。", "evidence": ["docs/evidence/STG-01.md", "docs/evidence/assets/stage1-pages.png"]
+    },
+    {
+      "id": "S1-P0-03", "stage": "S1", "title": "形成需求规格、目标架构与ADR", "role": "P0", "owner": "乔铭宇", "executor": "受乔铭宇授权的AI协作助手",
+      "reviewer": "乔铭宇（P0范围自检）", "status": "done", "priority": "P0", "due": "2026-12-16",
+      "dependsOn": [], "deliverables": ["docs/specs/spec.md", "docs/design/design.md", "docs/design/adr/001-static-es-modules.md"],
+      "acceptance": "明确用户/任务/范围/不做/验收/失败边界；冻结核心数据契约；实现团队可据此分工；标志为建议稿而非成员会签。", "evidence": ["docs/specs/spec.md", "docs/design/design.md"]
+    },
+    {
+      "id": "S1-P0-04", "stage": "S1", "title": "分派四人职责与建立协同/验收规范", "role": "P0", "owner": "乔铭宇", "executor": "受乔铭宇授权的AI协作助手",
+      "reviewer": "乔铭宇（P0协同规划自检）", "status": "done", "priority": "P0", "due": "2026-12-16",
+      "dependsOn": [], "deliverables": ["docs/collaboration/roles.md", "docs/collaboration/operating-rules.md", "docs/collaboration/agent-prompts.md", "docs/tasks/tasks.json", "docs/tests.md", "docs/deploy.md"],
+      "acceptance": "分工覆盖全部系统工作与黄篁课堂演讲；任务有owner/交付/验收/依赖；规范区分计划、实测与成员确认；JSON可解析。", "evidence": ["docs/tasks/tasks.json", "docs/handoffs/2026-12-16-stage-01.md"]
+    },
+    {
+      "id": "S1-ALL-00", "stage": "S1", "title": "四位成员研读分工与契约，确认/修订并在飞书留存启动会记录", "role": "ALL", "owner": "全员", "executor": "各成员本人",
+      "reviewer": "乔铭宇汇总；全员确认", "status": "todo", "priority": "P0", "due": "2026-12-17",
+      "dependsOn": ["S1-P0-04"], "deliverables": ["分工确认发言/会签", "对范围/接口/日期的异议清单"],
+      "acceptance": "每人明确主责、验收、评审与演讲职责；不把AI草拟算成本人会签；未确认项进入handoff。", "evidence": []
+    },
+    {
+      "id": "S2-P0-01", "stage": "S2", "title": "集成顺序、模块入口与阶段门禁", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "甘晨阳、何祉瑞、黄篁按模块会签", "status": "todo", "priority": "P0", "due": "2026-12-18",
+      "dependsOn": ["S1-ALL-00"], "deliverables": ["可运行模块入口与集成检查单", "本阶段分支/合并记录"],
+      "acceptance": "原生ES模块经HTTP运行；旧主路径不回归；作者≠评审；未合入破坏性半成品。", "evidence": []
+    },
+    {
+      "id": "S2-P1-01", "stage": "S2", "title": "抽离纯目录与几何基础并写Node测试", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
+      "reviewer": "黄篁（P4数据边界复核）", "status": "todo", "priority": "P0", "due": "2026-12-19",
+      "dependsOn": ["S2-P0-01"], "deliverables": ["src/core/catalog.mjs、geometry.mjs", "tests/core目录与几何边界测试", "doc口径对照"],
+      "acceptance": "与原型27家具/15设备/8房间类型和价格一致；纯函数无DOM；有限值/负尺寸/旋转/边界案例有测试；seed确定。", "evidence": []
+    },
+    {
+      "id": "S2-P3-01", "stage": "S2", "title": "实现DesignDocumentV2校验与v1→v2迁移", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
+      "reviewer": "甘晨阳（P4契约与计算复核）", "status": "todo", "priority": "P0", "due": "2026-12-19",
+      "dependsOn": ["S2-P0-01"], "deliverables": ["src/platform/schema.mjs", "tests/platform/schema.test.mjs", "迁移示例与说明"],
+      "acceptance": "合法原型数据可迁移；缺字段/未知版本/坏JSON/非有限数被拒绝且输入不变；不存派生字段；文档不原地修改。", "evidence": []
+    },
+    {
+      "id": "S2-P3-02", "stage": "S2", "title": "修复存储、导入导出与撤销交互的可靠性", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
+      "reviewer": "何祉瑞（P4用户流程复核）", "status": "todo", "priority": "P0", "due": "2026-12-20",
+      "dependsOn": ["S2-P3-01"], "deliverables": ["src/platform/storage.mjs及导入导出接口", "自动保存/失败提示接线", "回归测试记录"],
+      "acceptance": "示例/导入前确认且可撤销；坏档/空档不清空原state或localStorage；旧键迁移；方案名保存；导出v2可重载；存储失败不谎报成功。", "evidence": []
+    },
+    {
+      "id": "S2-P2-01", "stage": "S2", "title": "把样式、UI/渲染从单HTML抽出并回归2D/3D", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
+      "reviewer": "黄篁（P4主路径/部署复核）", "status": "todo", "priority": "P0", "due": "2026-12-19",
+      "dependsOn": ["S2-P0-01"], "deliverables": ["index.html薄壳、src/styles.css、src/app.mjs、src/ui/**、src/render/**", "既有主路径浏览器截图/脚本"],
+      "acceptance": "HTTP打开无模块/资源404；2D/3D切换、移动旋转缩放删除、撤销重做、截图、导出可用；UI不重写业务规则。", "evidence": []
+    },
+    {
+      "id": "S2-P2-02", "stage": "S2", "title": "修复方案名、保存回读与基础任务输入", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
+      "reviewer": "甘晨阳（P4契约绑定复核）", "status": "todo", "priority": "P1", "due": "2026-12-21",
+      "dependsOn": ["S2-P3-02", "S2-P2-01"], "deliverables": ["可编辑并持久化的方案名", "预算/优先目标的受控输入与错误提示（留接口）", "刷新回读证据"],
+      "acceptance": "刷新后名称保留；优先目标仅为四枚举；无效输入不写坏state；用真实事件与截图验证。", "evidence": []
+    },
+    {
+      "id": "S2-P2-03", "stage": "S2", "title": "修复窄屏严重裁切，保证核心控件可达", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
+      "reviewer": "黄篁（P4多视口走查）", "status": "todo", "priority": "P1", "due": "2026-12-21",
+      "dependsOn": ["S2-P2-01"], "deliverables": ["响应式修复", "390px及桌面视口截图/测量"],
+      "acceptance": "390px宽无整页横向溢出；至少核心任务可完成或给出清楚的桌面建议，不虚称全功能移动端；不破坏桌面。", "evidence": []
+    },
+    {
+      "id": "S2-P0-02", "stage": "S2", "title": "阶段2全链路验收与交接", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "甘晨阳（P4独立复核）", "status": "todo", "priority": "P0", "due": "2026-12-22",
+      "dependsOn": ["S2-P1-01", "S2-P3-02", "S2-P2-02", "S2-P2-03"], "deliverables": ["STG-02证据与阶段交接", "CI或可重复检查命令"],
+      "acceptance": "四项出口均有实测；核心单测通过；浏览器旧主路径回归；已知缺陷如实列出；可回滚。", "evidence": []
+    },
+    {
+      "id": "S3-P1-01", "stage": "S3", "title": "建立规则元数据与几何/功能硬软校验", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
+      "reviewer": "何祉瑞（P4解释可读性）；乔铭宇（P0阈值裁决）", "status": "todo", "priority": "P0", "due": "2026-12-26",
+      "dependsOn": ["S2-P0-02"], "deliverables": ["docs/design/rules.md", "src/core/rules.mjs、validate.mjs", "tests/core/rules/**"],
+      "acceptance": "规则ID/严重度/适用对象/阈值出处和假设可追溯；输出符合ValidationIssue；错误对象引用真实存在；边界、旋转、重叠、通道/湿区等有正反例。", "evidence": []
+    },
+    {
+      "id": "S3-P1-02", "stage": "S3", "title": "实现透明评分卡与约束优先的评价", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
+      "reviewer": "黄篁（P4预算/场景口径复核）", "status": "todo", "priority": "P0", "due": "2026-12-27",
+      "dependsOn": ["S3-P1-01"], "deliverables": ["src/core/score.mjs", "各priority权重表/推导", "tests/core/score.test.mjs"],
+      "acceptance": "总分=公开权重的归一结果且0–100；硬约束失败不因高分变可行；不编造未评估维度；同分稳定排序；预算null单独处理。", "evidence": []
+    },
+    {
+      "id": "S3-P1-03", "stage": "S3", "title": "生成确定性的差异化多候选并完成算法实验", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
+      "reviewer": "何祉瑞（P4可对比/可说明性）；乔铭宇（P0验收）", "status": "todo", "priority": "P0", "due": "2026-12-28",
+      "dependsOn": ["S3-P1-02"], "deliverables": ["src/core/generate.mjs", "tests/core/generate.test.mjs", "docs/evidence/algorithms.md"],
+      "acceptance": "固定输入/seed可复现；至少3候选在硬约束、布局或配置上有可测差异；预算/舒适/安全优先有可观察差别；不可行时如实报；分数/代价说明源自计算。", "evidence": []
+    },
+    {
+      "id": "S3-P2-01", "stage": "S3", "title": "实现问题解释面板与2D对象高亮定位", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
+      "reviewer": "甘晨阳（P4字段含义核对）", "status": "todo", "priority": "P0", "due": "2026-12-27",
+      "dependsOn": ["S3-P1-01"], "deliverables": ["问题列表/严重度/建议渲染", "点击定位相关对象", "空/多问题状态"],
+      "acceptance": "UI不重算规则；刷新/移动后问题更新；错误/警告视觉与文案有区分；关联对象可定位；无问题时显示明确空态。", "evidence": []
+    },
+    {
+      "id": "S3-P2-02", "stage": "S3", "title": "实现候选对比、查看、采纳/拒绝与撤销", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
+      "reviewer": "黄篁（P4端到端流程复核）", "status": "todo", "priority": "P0", "due": "2026-12-28",
+      "dependsOn": ["S3-P1-03"], "deliverables": ["候选卡/对比维度与差异", "采纳进入撤销栈、未采纳不改原档", "加载/生成/取消/过期候选状态"],
+      "acceptance": "取消不污染当前方案；采纳后2D/3D/预算/问题全部更新并可一键撤销；用户修改后旧候选不得误当当前方案；窄屏可操作。", "evidence": []
+    },
+    {
+      "id": "S3-P3-01", "stage": "S3", "title": "复核候选价格/场景可解释字段的跨模块口径", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
+      "reviewer": "甘晨阳（P4计算对照）", "status": "todo", "priority": "P1", "due": "2026-12-27",
+      "dependsOn": ["S3-P1-02"], "deliverables": ["金额/设备类型/动作命名对照单", "跨模块问题清单"],
+      "acceptance": "总价与BOM口径一致；候选字段足够在阶段4映射为场景就绪度；问题有明确接口而不是UI猜测。", "evidence": []
+    },
+    {
+      "id": "S3-P0-01", "stage": "S3", "title": "规则与评分口径评审、ADR与风险记录", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "甘晨阳（P4数据复核）", "status": "todo", "priority": "P1", "due": "2026-12-28",
+      "dependsOn": ["S3-P1-01", "S3-P1-02"], "deliverables": ["规则/权重评审记录", "规则阈值与算法取舍ADR"],
+      "acceptance": "无来源的阈值标为启发式；不夸称标准认证；权重/策略变更受控并同步测试。", "evidence": []
+    },
+    {
+      "id": "S3-P0-02", "stage": "S3", "title": "阶段3集成验收：从任务输入到采纳候选", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "何祉瑞（P4独立演示复核）", "status": "todo", "priority": "P0", "due": "2026-12-29",
+      "dependsOn": ["S3-P2-01", "S3-P2-02", "S3-P3-01", "S3-P0-01"], "deliverables": ["STG-03证据与交接", "MVP演示路径"],
+      "acceptance": "用户修改priority/budget可观察候选变化；至少3个候选可比较；采纳/撤销/问题定位全通；没有将原型缺陷隐藏。", "evidence": []
+    },
+    {
+      "id": "S4-P3-01", "stage": "S4", "title": "实现房间级智能场景就绪度模块", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
+      "reviewer": "甘晨阳（P4设备类型/规则复核）", "status": "todo", "priority": "P0", "due": "2026-12-31",
+      "dependsOn": ["S3-P3-01"], "deliverables": ["src/scenarios/readiness.mjs、场景定义", "tests/scenarios/**"],
+      "acceptance": "按真实设备实例/所在房间给出ready/partial/not-ready、缺项与可做动作；同一设备跨房间不误判；触发假设显式；不声称真实控制。", "evidence": []
+    },
+    {
+      "id": "S4-P3-02", "stage": "S4", "title": "实现统一计价的预算汇总与分区域BOM CSV", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
+      "reviewer": "何祉瑞（P4导出内容/入口复核）", "status": "todo", "priority": "P0", "due": "2027-01-01",
+      "dependsOn": ["S3-P0-02"], "deliverables": ["src/platform/bom.mjs", "BOM CSV下载", "tests/platform/bom.test.mjs"],
+      "acceptance": "含中文Excel可读BOM；家具/设备各行列合计=界面=候选cost；未分区如实；固定目录价声明；无需网络。", "evidence": []
+    },
+    {
+      "id": "S4-P3-03", "stage": "S4", "title": "实现离线单文件设计方案报告", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
+      "reviewer": "何祉瑞（P4可读性与导出复核）；乔铭宇（范围/声明）", "status": "todo", "priority": "P0", "due": "2027-01-02",
+      "dependsOn": ["S4-P3-01", "S4-P3-02"], "deliverables": ["src/platform/report.mjs", "报告样例与tests/platform/report.test.mjs"],
+      "acceptance": "只含当前已采纳文档；含目标/预算/评分/问题/场景/清单与总价/假设边界；HTML转义；断网打开无外链。", "evidence": []
+    },
+    {
+      "id": "S4-P1-01", "stage": "S4", "title": "使预算/priority真实约束候选并解释取舍", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
+      "reviewer": "黄篁（P4统一计价/预算复核）", "status": "todo", "priority": "P0", "due": "2027-01-01",
+      "dependsOn": ["S3-P1-03"], "deliverables": ["预算约束/超预算警告策略", "price与BOM一致的重算校验"],
+      "acceptance": "预算收紧时可行候选或配置合理变化；无可行解明确说明而非伪装；预算0/null/极大/超支场景测试；与BOM同源金额。", "evidence": []
+    },
+    {
+      "id": "S4-P2-01", "stage": "S4", "title": "接入场景就绪度面板与报告/BOM导出交互", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
+      "reviewer": "黄篁（P4交互/报告完整性复核）", "status": "todo", "priority": "P0", "due": "2027-01-03",
+      "dependsOn": ["S4-P3-01", "S4-P3-02", "S4-P3-03"], "deliverables": ["场景状态/缺项/动作UI", "导出BOM与报告入口和反馈", "重新生成后预览一致性证据"],
+      "acceptance": "显示实际就绪度而非清单宣传；编辑后可更新或标过期；导出失败有提示；下载都来自已采纳文档。", "evidence": []
+    },
+    {
+      "id": "S4-P0-01", "stage": "S4", "title": "场景真实性与前后一致性评审", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "甘晨阳（P4独立复核）", "status": "todo", "priority": "P1", "due": "2027-01-02",
+      "dependsOn": ["S4-P3-01"], "deliverables": ["场景假设/演示边界清单", "评审问题与关闭记录"],
+      "acceptance": "每条就绪结论有设备/位置依据；不把原型演示说成可接入米家/鸿蒙等真实生态。", "evidence": []
+    },
+    {
+      "id": "S4-P0-02", "stage": "S4", "title": "阶段4闭环验收与第一次全组演示", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "何祉瑞（P4独立复核）", "status": "todo", "priority": "P0", "due": "2027-01-05",
+      "dependsOn": ["S4-P1-01", "S4-P2-01", "S4-P0-01"], "deliverables": ["STG-04证据", "端到端演示与缺陷余项"],
+      "acceptance": "输入→候选→采纳→审查→导出整条路径可用；报告可离线看；黄篁组织第一次试讲并产出改进项。", "evidence": []
+    },
+    {
+      "id": "S5-P3-01", "stage": "S5", "title": "建立并执行浏览器端到端回归与部署健康检查", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
+      "reviewer": "乔铭宇（P0发布门禁复核）", "status": "todo", "priority": "P0", "due": "2027-01-07",
+      "dependsOn": ["S4-P0-02"], "deliverables": ["可复现浏览器检查脚本/清单", "Edge/Chrome可用性证据、窄屏与离线报告证据"],
+      "acceptance": "真实点击主流程、导入坏档、采纳后撤销、下载检查；控制台无相关错误；记录浏览器版本和结果，不把脚本未跑算通过。", "evidence": []
+    },
+    {
+      "id": "S5-P0-01", "stage": "S5", "title": "前后对比与算法指标复核", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "甘晨阳（P4数据/统计复核）", "status": "todo", "priority": "P1", "due": "2027-01-08",
+      "dependsOn": ["S5-P3-01"], "deliverables": ["原型与v1功能/规则正确性/候选差异/耗时对比表"],
+      "acceptance": "数字来自可重复测量；列条件、中位数/范围或明确口径；不编造用户满意度/商业收益。", "evidence": []
+    },
+    {
+      "id": "S5-P1-01", "stage": "S5", "title": "边界/对抗输入与性能修复", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
+      "reviewer": "何祉瑞（P4失败提示/状态复核）", "status": "todo", "priority": "P0", "due": "2027-01-08",
+      "dependsOn": ["S4-P1-01"], "deliverables": ["压力/退化用例与修复", "最终核心测试报告"],
+      "acceptance": "无解、极小/极大预算、空房间、旋转、同分等不崩溃不编造；性能目标在约定环境记录达成或如实说明差距。", "evidence": []
+    },
+    {
+      "id": "S5-P2-01", "stage": "S5", "title": "响应式、可访问性与交互回归收尾", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
+      "reviewer": "黄篁（P4多视口走查）", "status": "todo", "priority": "P0", "due": "2027-01-08",
+      "dependsOn": ["S4-P2-01"], "deliverables": ["主要视口截图与修复", "交互回归和已知问题清单"],
+      "acceptance": "无阻断性溢出/遮挡/状态错乱；关键错误可理解；诚实列出浏览器/键盘/窄屏支持范围。", "evidence": []
+    },
+    {
+      "id": "S5-P0-02", "stage": "S5", "title": "候选发布验收、版本tag、Pages核验与回滚演练", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "甘晨阳、何祉瑞、黄篁会签；至少甘晨阳独立复核", "status": "todo", "priority": "P0", "due": "2027-01-09",
+      "dependsOn": ["S5-P1-01", "S5-P2-01", "S5-P0-01"], "deliverables": ["CHANGELOG/发布说明、版本tag", "线上URL/HTTP/截图证据", "回滚方式与验证"],
+      "acceptance": "验收清单有证据；失败门禁可回滚；不将草稿/未审提交标为v1.0。", "evidence": []
+    },
+    {
+      "id": "S6-P0-01", "stage": "S6", "title": "个人报告模板、贡献核对表与答辩证据清单", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "黄篁（P4答辩需求复核）", "status": "todo", "priority": "P1", "due": "2027-01-09",
+      "dependsOn": ["S5-P0-02"], "deliverables": ["docs/report/**模板", "参考文献/引用核对表", "PPT/演示证据清单"],
+      "acceptance": "每人有可写自己故事的结构但不代写个人反思；引用真实可查；图表数字能和系统/实验对上。", "evidence": []
+    },
+    {
+      "id": "S6-P3-01", "stage": "S6", "title": "黄篁完成答辩PPT、讲稿与现场演示脚本", "role": "P3", "owner": "黄篁", "executor": "待本人执行（课堂演讲人）",
+      "reviewer": "乔铭宇（P0事实/范围）+全组试听", "status": "todo", "priority": "P0", "due": "2027-01-10",
+      "dependsOn": ["S5-P0-02"], "deliverables": ["答辩PPT", "黄篁主讲讲稿/时间表", "现场演示脚本与降级方案"],
+      "acceptance": "主线是问题→双协同→智能设计→实测→迭代反思；时间可控；演示回退不用现场临改；技术口径已由P1/P2核对。", "evidence": []
+    },
+    {
+      "id": "S6-P0-02", "stage": "S6", "title": "乔铭宇个人报告：需求/架构/治理", "role": "P0", "owner": "乔铭宇", "executor": "待本人完成（可用AI辅助但须实质复核）",
+      "reviewer": "黄篁（P4交叉复核）", "status": "todo", "priority": "P0", "due": "答辩前",
+      "dependsOn": ["S6-P0-01"], "deliverables": ["个人报告：需求范围、架构/契约、协同治理、反思"],
+      "acceptance": "写自己的决策、错误与二次贡献；引用实际证据；不把全组成果全算个人。", "evidence": []
+    },
+    {
+      "id": "S6-P1-02", "stage": "S6", "title": "甘晨阳个人报告：规则/评分/搜索实验", "role": "P1", "owner": "甘晨阳", "executor": "待本人完成（可用AI辅助但须实质复核）",
+      "reviewer": "乔铭宇（P4交叉复核）", "status": "todo", "priority": "P0", "due": "答辩前",
+      "dependsOn": ["S6-P0-01"], "deliverables": ["个人报告：规则来源、评分权重、多目标实验、局限与二次贡献"],
+      "acceptance": "本人撰写与确认；包含失败/取舍，不只是功能说明书；数据与实验可对账。", "evidence": []
+    },
+    {
+      "id": "S6-P2-02", "stage": "S6", "title": "何祉瑞个人报告：交互/可视化/可用性", "role": "P2", "owner": "何祉瑞", "executor": "待本人完成（可用AI辅助但须实质复核）",
+      "reviewer": "甘晨阳（P4交叉复核）", "status": "todo", "priority": "P0", "due": "答辩前",
+      "dependsOn": ["S6-P0-01"], "deliverables": ["个人报告：信息架构、可解释交互、响应式与迭代反思"],
+      "acceptance": "本人撰写与确认；以用户任务/证据说明设计理由，不编造用户调研。", "evidence": []
+    },
+    {
+      "id": "S6-P3-02", "stage": "S6", "title": "黄篁个人报告：场景就绪度、交付平台与课堂表达", "role": "P3", "owner": "黄篁", "executor": "待本人完成（可用AI辅助但须实质复核）",
+      "reviewer": "何祉瑞（P4交叉复核）", "status": "todo", "priority": "P0", "due": "答辩前",
+      "dependsOn": ["S6-P0-01"], "deliverables": ["个人报告：场景设备依据、数据安全/报告闭环、表达与答辩反思"],
+      "acceptance": "本人撰写与确认；区分真实控制与方案就绪度；记录自己的二次贡献。", "evidence": []
+    },
+    {
+      "id": "S6-P3-03", "stage": "S6", "title": "黄篁主讲课堂演示与答辩；全组记时演练与问答记录", "role": "P3", "owner": "黄篁", "executor": "黄篁主讲；全组配合演练，不得由AI替代",
+      "reviewer": "乔铭宇主持核对；全组确认", "status": "todo", "priority": "P0", "due": "答辩日",
+      "dependsOn": ["S6-P3-01", "S6-P0-02", "S6-P1-02", "S6-P2-02", "S6-P3-02"], "deliverables": ["至少一次计时试讲记录", "现场演示和课堂演讲由黄篁完成", "问答准备与复盘"],
+      "acceptance": "黄篁实际主讲了课堂演讲/主要演示；提问有分工应答且无编造指标；记录真实日期与反馈，之前保持todo/in_progress。", "evidence": []
+    },
+    {
+      "id": "S6-P0-03", "stage": "S6", "title": "结题总交付、贡献矩阵与最终复盘", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
+      "reviewer": "黄篁（P4材料完整性复核）", "status": "todo", "priority": "P0", "due": "答辩后课程要求截止前",
+      "dependsOn": ["S6-P3-03"], "deliverables": ["最终提交包/链接", "版本与证据最终核对", "团队复盘与个人贡献矩阵"],
+      "acceptance": "交付与课程要求逐条对应；只有真实完成项才勾选；提交物可从干净环境打开；无凭证/隐私泄漏。", "evidence": []
+    }
+  ]
+}
