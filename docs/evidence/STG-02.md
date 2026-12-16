@@ -112,7 +112,7 @@ node tests/browser/stage2-acceptance.mjs
 tasks: 41 项；状态 todo=29，in_progress=0，review=8，done=4，blocked=0
 stages: S1=done，S2=review，S3=pending，S4=pending，S5=pending，S6=pending
 tasks: 6 个阶段；4 位成员；ID/依赖/阶段/证据引用检查完成
-docs: 16 个Markdown文件；检查本地文件链接 73 个
+docs: 16 个Markdown文件；检查本地文件链接 75 个（发布附记与实测截图纳入后复核）
 entry: index.html 6168 bytes
 OK：任务结构/引用与文档本地链接全部通过（此脚本不运行应用测试）。
 ```
@@ -124,3 +124,10 @@ OK：任务结构/引用与文档本地链接全部通过（此脚本不运行�
 - 自测通过不代表四人已复核，也不等于正式 `done`；建议各负责人按任务清单的验收项复核，有问题在飞书/GitHub 记录后由负责人修订。
 - 阶段 3 只在阶段 2 已自测的规范文档/几何/确定性 PRNG 上继续；不会把现有静态“智能布局”换成宣称有优化能力的评分/候选。
 - 线上 Pages 如指向本阶段提交，它仍是“待评审预览”。回滚点是原始原型 `v0.1.0` 或上一阶段提交，不使用强推。
+
+## 8. 发布附记：阶段 2 Pages 预览已核验（2026-12-16）
+
+- 首次提交发布：`828fe67 feat(stage2): deliver modular reliable editing preview`，已推送到 `origin/main`（远端前一条为阶段 1 的 `c231b44`）；未创建稳定发布 tag，`v0.1.0` 基线未移动。
+- 推送后轮询匿名请求 `https://yh111-svg.github.io/dazuoye/index.html?poll=…`：起初 CDN 仍返回旧原型 108365 bytes；至 2026-12-16 23:24:46（Asia/Shanghai）起返回 HTTP 200、6168 bytes、包含 `src/app.mjs`；同一时刻 `src/app.mjs` 返回 HTTP 200、48336 bytes，含阶段 2 的 `getViewport` 与优先命中控制柄修正。随后用无缓存 CDP Edge 打开线上地址，页面 `window.__zhiju.version === '0.2.0'`，加载 12 个本站资源，无运行时/控制台错误/资源加载失败，显示“已保存到本机”与受控方案表单。
+- 线上实际截图 [stage2-pages.png](assets/stage2-pages.png)（1570×854，CDP `Page.captureScreenshot` 原样保存；已人工查看可见阶段 2 顶部/右侧方案信息、平面与统计）。它是当前预览的实际截图，不替代本机可重复验收。
+- 以上说明 Pages 已发布阶段 2 **待评审预览**，不等于独立评审通过或正式 `v1.0` 发布；如后续页面回滚，优先按 `docs/deploy.md` 用 revert，不修改基线 tag。
