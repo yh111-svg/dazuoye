@@ -1,6 +1,6 @@
 # 本地运行、部署与回滚
 
-> 主责：乔铭宇 P0（发布），黄篁 P3（部署/测试支撑）。2026-12-16：阶段 1 基线记录保留；阶段 2 的模块化预览由受项目组授权的 AI 协作助手实现自测并提交，待责任人复核。仍保持零构建静态托管。
+> 主责：乔铭宇 P0（发布），黄篁 P3（部署/测试支撑）。2026-12-16 阶段 1 基线记录保留；阶段 2–4 预览与 2026-12-17 阶段 5 候选 `1.0.0-rc.1` 由受项目组授权的 AI 协作助手实现、自测并发布验证，待责任人复核。仍保持零构建静态托管；rc.1 不是经成员会签的正式稳定版。
 
 ## 1. 环境与运行
 
@@ -28,11 +28,11 @@ python -m http.server 8080
 ## 3. 推荐发布流程
 
 1. 在干净克隆或确认工作区无未提交的意外文件；`git status`、`git log --oneline -5`。
-2. 运行当前版本的全部测试与验收清单：阶段 2 为 `node --test tests/core.test.mjs`、`node tools/validate-repo.mjs` 和真实浏览器/CDP 验收 `node tests/browser/stage2-acceptance.mjs`（见 [测试记录](tests.md)）。
-3. 更新 CHANGELOG/发布说明/任务/证据，作者≠独立评审通过，P0 合入 `main`；不将已知失败或待审草案标正式版。
-4. 推送 `main`，观察 GitHub Actions/Pages 状态（若启用了工作流）或匿名请求线上；必要时等待几分钟并检查缓存参数。
-5. 成功后给版本 tag（由 P0/课程交付决定；阶段 1 仅已有基线 `v0.1.0`，阶段 2 的 `review` 预览不创建稳定发布 tag）。
-6. 在证据中记录：版本/提交范围、URL、环境、检查结果、已知限制。
+2. 运行当前版本的全部测试与验收清单：`node --test tests/core.test.mjs tests/stage3.test.mjs tests/generate-hard-budget.test.mjs tests/platform/bom.test.mjs tests/platform/report.test.mjs tests/scenarios/readiness.test.mjs tests/stage5-hardening.test.mjs --test-reporter=spec`、`node tools/validate-repo.mjs`、`node tests/browser/stage2-acceptance.mjs`、`stage3-acceptance.mjs`、`stage4-acceptance.mjs`、`stage5-release-audit.mjs`（需按脚本约定启动临时 Edge/CDP；见 [测试记录](tests.md)）。
+3. 更新 [CHANGELOG](../CHANGELOG.md)/发布说明/任务/证据，作者≠独立评审通过，P0 合入 `main`；不将已知失败、待人工验收草稿或 AI 自测标正式稳定版。
+4. 推送 `main`，观察 GitHub Actions/Pages 状态（如可读取 API）或匿名请求线上并禁用缓存；等待构建完成，核对实际版本/内容与目标提交，不以“推送成功”代替“线上正确”。
+5. 成功后给版本 tag：正式稳定版由 P0/课程交付决定；阶段 1 保留 `v0.1.0`，阶段 2–4 是 `review` 预览，阶段 5 只能先使用候选标签 `v1.0.0-rc.1`，待人工门禁满足才另议 `v1.0.0`。
+6. 在证据中记录：版本/提交范围、tag 目标、URL、环境、检查结果、已知限制、回滚演练。
 
 ## 4. 回滚
 
@@ -40,14 +40,15 @@ python -m http.server 8080
 - 紧急线上急救可用已验收 tag 的静态文件（GitHub Pages 前一个部署或本地静态服务器）支撑演示，并在复盘明确“这是备份版本”，不冒充新版本运行成功。
 - v0.1.0 基线永久可由 tag 访问；正式版继续保留该 tag，不重打、不移动。
 
-示例（将占位符换为真实已验收提交/版本）：
+原则示例（实际演练的坏提交、恢复基线、命令和结果见 [STG-05 发布附记](evidence/STG-05.md#8-发布附记)；占位符不可当真实记录）：
 
 ```powershell
 git fetch origin
 git log --oneline --decorate -8
-git revert <bad-commit-sha>
+git revert --no-edit <bad-commit-sha>
 git push origin main
-# 若只是重新部署已验收基线：从 revert 提交发布，而不是改写历史
+# 在临时副本先行演练可加 --no-commit，检查差异/测试后再决定是否推送
+# 若只是重新部署已验收基线：从 revert 提交发布，而不是改写历史或移动旧tag
 ```
 
 ## 5. 健康检查与证据命令
@@ -80,3 +81,12 @@ Edge 可能输出与页面无关的浏览器内部导入器/任务管理器提�
 - 本机凭据仅通过 git credential helper 使用，不将 `git credential fill` 输出到聊天/证据。收尾撤销不再需要的临时访问。
 - 静态站完全本地运行应用逻辑与原型的示例价；当前没有后端账户、真实智能设备凭证或网络采集。
 - 阶段 1 交接保留在 [阶段 1 交接](handoffs/2026-12-16-stage-01.md)，阶段 2 的模块边界、验证结果与回滚边界见 [阶段 2 交接](handoffs/2026-12-16-stage-02.md)；任何“已上线”只在页面可访问且内容正确时写。
+
+## 7. 阶段 5 候选发布与回滚记录
+
+实际目标提交、标签、Pages 构建、匿名响应、真实 Edge 线上截图与回滚演练统一在 [STG-05 第 8 节](evidence/STG-05.md#8-发布附记) 与 [公网日志](evidence/logs/stage5-online.txt) 回填。发布前本节不声称 rc.1 已经在公网生效。
+
+- **静态健康检查**：匿名请求线上首页、`src/app.mjs` 与 `CHANGELOG.md`（若应为新版本）状态码/内容；核对线上 `window.__zhiju.version = 1.0.0-rc.1`、生成器 `1.1.0`；Page 资源均本站、无外部脚本、无运行时/资源错误；默认示例 7房/31家具/23设备、评分/候选/就绪度/BOM 对账仍正确。
+- **真实用户路径**：禁用缓存后以临时 Edge 打开公网，点击“就绪与交付”，点击报告预览并确认 iframe 实际内容可见，切 390×844 确认交付卡片无横向溢出；保留三张公网截图和日志。只读烟测脚本为 [`stage4-online-smoke.mjs`](../tests/browser/stage4-online-smoke.mjs)，用 `ZHIJU_CDP` 指定临时 Edge 的调试地址；其历史文件名为阶段 4 沿用，期望已更新到 rc.1，不冒称新增云端写入测试。
+- **回滚演练**：不直接改线上历史；用临时 worktree/副本从候选提交通过 `git revert --no-commit` 生成反向改动，确认树恢复到上一已验收提交且测试可运行/版本回退；正式发生故障时才用 `git revert` 新提交推送。不得移动 `v0.1.0` 基线或已发布候选 tag，不强推 `main`。
+- **人工门禁**：候选发布不等于正式稳定版；S5 仍 `review`，S6 材料/黄篁演讲/全组试讲与答辩未完成。

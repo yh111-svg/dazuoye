@@ -1,6 +1,6 @@
 # 测试策略与阶段实测记录
 
-> 主责：黄篁（测试/部署支撑，P3），乔铭宇（P0 门禁）；各工作流作者负责自己的测试。2026-12-16 阶段 2、阶段 3，2026-12-17 阶段 4 的实现与自测由受项目组指令的 AI 协作助手执行，待责任人复核；第 4 节保留阶段 1 的基线观察，第 7–9 节分别记录阶段 2–4 实际执行检查。S4 仍是 AI 自测待复核与试讲；S5–S6 尚未完成。
+> 主责：黄篁（测试/部署支撑，P3），乔铭宇（P0 门禁）；各工作流作者负责自己的测试。2026-12-16 阶段 2、阶段 3，2026-12-17 阶段 4、阶段 5 的实现、自测与发布验证由受项目组指令的 AI 协作助手执行，待责任人复核；第 4 节保留阶段 1 的基线观察，第 7–10 节分别记录阶段 2–5 实际执行检查。S2–S5 均为 AI 自测/候选交付待复核，S6 的成员复核、报告、课堂演讲与答辩尚未完成；测试通过不是成员会签。
 
 ## 1. 测试要回答的问题
 
@@ -98,7 +98,7 @@
 | S2 | 目录/几何/schema/迁移/存储单测；旧主路径浏览器回归；名称/保存回读；窄屏 | STG-02（已执行，待复核） |
 | S3 | 每规则正反边界、评分/预算/确定性/≥3候选差异；问题高亮、对比/采纳/撤销 E2E | STG-03（已执行，待复核） |
 | S4 | 场景状态与缺项、金额对账、CSV/报告断网、仅已采纳文档、整链演示 | STG-04（AI已执行自测，人工演示待完成） |
-| S5 | 最终回归与性能/对比指标、坏档不覆盖、构建/在线/回滚；已知缺陷清楚 | STG-05、发布说明 |
+| S5 | 最终回归与性能/对比指标、坏档不覆盖、构建/在线/回滚；已知缺陷清楚 | STG-05、CHANGELOG（AI 已执行自测与候选发布，待复核） |
 | S6 | 黄篁主讲证据、全组演练、个人报告/贡献核对 | STG-06/答辩复盘 |
 
 ## 7. 阶段 2 已执行记录（2026-12-16，AI 执行，待复核）
@@ -131,3 +131,15 @@
 - **公网发布后真实浏览器只读烟测**：发布提交 `504957f` 的 Pages 最新构建 `built`；全新无头 Edge 138 打开公网地址并禁用缓存，`version=0.4.0 / generator=1.1.0`，默认4候选、就绪度10/12（10 ready、1 partial、1 not-ready）、BOM 47行¥78,647且与核心对账一致；真实点击“就绪与交付”、报告预览 iframe 6,613字符/0脚本/约808px高、内容可见；390×844页面及交付区滚动宽度均390，无横向溢出；无运行时/控制台/资源错误。命令 `ZHIJU_CDP=http://127.0.0.1:9340 node tests/browser/stage4-online-smoke.mjs`，日志 [stage4-online.txt](evidence/logs/stage4-online.txt)，截图 [桌面](evidence/assets/stage4-online-desktop.png)/[预览](evidence/assets/stage4-online-preview.png)/[移动端](evidence/assets/stage4-online-mobile.png)，完整附记见 [STG-04](evidence/STG-04.md) 第9节。该烟测只读，不替代上面的本地写路径验收。
 - **L4 可复算实验**：`node tools/stage4-experiment.mjs` 原始输出 [stage4-experiment.txt](evidence/logs/stage4-experiment.txt)。实测¥50,000 hard 0候选/最低¥50,418；¥52,000 hard唯一预算内精简¥51,618；soft全候选标超支并仍按偏好评分；采纳舒适升级原案/后：场景10/1/1→11/1/0、BOM 47行¥78,647→50行¥86,844、核心总价一致；报告固定时间样例无script/外链。
 - **仍未完成/未宣称**：成员本人复核、独立评审、真实全组演示与黄篁第一次试讲；S5 最终全链路/线上复核/发布标签、S6课堂答辩；不接真实设备/生态、不保证安装/协议/认证/安防效果，定价非实时采购，hard是保护性启发式非全局最优证明。不能把AI自测当人工签认。
+
+## 10. 阶段 5 已执行记录（2026-12-17，AI 执行与发布候选，待复核）
+
+环境：Windows 11 / Node v24.16.0 / Microsoft Edge 138.0.3351.95（AMD Ryzen 7 7745HX、16 逻辑核），本机静态 HTTP 与临时无头 CDP Edge；被测版本 `1.0.0-rc.1`、生成器 `1.1.0`、schema v2。完整任务、设计理由、环境、原始精确统计、逐图观察与发布/回滚附记见 [STG-05](evidence/STG-05.md)、[CHANGELOG](../CHANGELOG.md)、[交接](handoffs/2026-12-17-stage-05.md)。
+
+- **L1/L2 最终核心、平台、边界测试**：`node --test tests/core.test.mjs tests/stage3.test.mjs tests/generate-hard-budget.test.mjs tests/platform/bom.test.mjs tests/platform/report.test.mjs tests/scenarios/readiness.test.mjs tests/stage5-hardening.test.mjs --test-reporter=spec` → **67 tests / 67 pass / 0 failed / 0 skipped**，约 **1.07s**。旧 58 + 新 9；新增不可序列化/循环/BigInt、极小/极大/一元边界、保护设备与空集合、旋转保真、模式×偏好×预算×种子组合、8 倍规模确定性。日志 [stage5-node-tests.txt](evidence/logs/stage5-node-tests.txt)。入口修复：原值先验证，异常返回 `invalid-input`；不提前 JSON 往返，避免 `NaN/Infinity` 成 `null` 被当未设预算。
+- **L3 旧流程全量回归**：真实 Edge/CDP 重跑阶段 2 **14 步全通**、阶段 3 **7 步全通**、阶段 4 **9 步全通**，均 exit 0、无相关运行时/资源错误；stage3/4 仅将预期版本更新为 rc.1，未放宽规则、预算、场景或交付断言。日志 `stage5-regression-stage2.txt`、`stage5-regression-stage3.txt`、`stage5-regression-stage4.txt`；旧流程真实截图/下载物已由 rc.1 重拍。阶段 4 下载样例见 [HTML](evidence/downloads/zhiju-report-20261217-2144.html) 与 [CSV](evidence/downloads/阶段四验收%20_%20远山居-BOM.csv)。
+- **L3/L4 发布审计（真实浏览器）**：`node tests/browser/stage5-release-audit.mjs` → 全部通过。首屏 7 房/31 家具/23 设备，21 个本站脚本资源、0 外部源；38 个交互控件未命名 0、无空 alt；真实 Tab 到“预览方案报告”、Enter 打开、Escape 关闭，弹层焦点与 iframe 实绘均可见。五视口 1920×1080 / 1366×768 / 1024×768 / 390×844 / 360×640 无页面横向溢出、无运行时/资源错误、31 个被测交互目标均 ≥24 CSS px。日志摘要 [stage5-release-audit-summary.json](evidence/logs/stage5-release-audit-summary.json)。发现并修复：1366px 操作区裁切 → 981–1560px 顶栏两排；iframe 隐藏再开可能空白 → 保留禁脚本并修正 sandbox/文档注入，重开/过期/移动端截图人工确认有内容。1366 首开户型自动适配 87%，360 首开 30%；工具条 390/360 局部横向滚动属已知边界，部分按钮约32px高只达到项目24px下限。
+- **L4 可重复性能基准**：`node tools/stage5-benchmark.mjs`。固定示例、seed `zhiju-public-v1`、同进程冷/热计时；默认均衡 soft 4 候选冷 **14.86ms**、热中位 **1.29ms**、p95 **2.02ms**、max **2.08ms**（31 样本）；hard¥50,000 `budget-infeasible` 0 候选冷8.38ms；hard¥52,000 1 候选¥51,618冷0.96ms；舒适优先 soft冷1.89/热1.02ms；8 倍规模 56房/248家具/184设备冷 **38.04ms**、热中位 **19.23ms**、p95 **23.90ms**（11样本，中位约默认14.91倍，不任意外推）。日志 [stage5-benchmark.txt](evidence/logs/stage5-benchmark.txt)。均为核心函数计算，不含模块加载/整链渲染或用户等待，不是服务SLA。
+- **原型对照边界**：`node tools/stage5-compare-prototype.mjs` 在同机 Edge 对 `v0.1.0` 固定模板布局做粒计时（冷约0.1ms、热中位0.0105ms、p95约0.0135ms、max0.022ms；101样本×200迭代）。原型只生成一套固定家具模板，不做设备增补/规则/评分/预算/多候选；v1冷调用还受先前进程调用历史影响。因此仅作量级/功能范围对照，**不声称 v1 全面更快**。原始数据 [stage5-prototype-browser.txt](evidence/logs/stage5-prototype-browser.txt)。
+- **L0 门禁与文档**：`node tools/validate-repo.mjs` 验证任务 JSON、成员/依赖、证据文件与文档本地链接（最终输出与线上/回滚结果见 STG-05 第8节）。CHANGELOG、README、证据索引、部署、任务状态同步为 `1.0.0-rc.1` 发布候选；S5 五项均为 `review` 而非 `done`，S6 仍 `pending`。
+- **发布、回滚与未完成边界**：GitHub Pages 候选部署、匿名读取、真实 Edge 公网复核（桌面/报告/移动）和临时副本 `git revert --no-commit` 回滚演练在 STG-05 第8节与 [stage5-online.txt](evidence/logs/stage5-online.txt) 留下结果。回滚不移动 `v0.1.0` 基线/候选标签、不强推 main。仅 Edge 138 本机实测，无 Firefox/Safari、真实手机触屏、读屏器、公网并发或渗透测试；自动化静态可访问名称/键盘路径不是完整 WCAG 认证。成员本人复核、独立评审、黄篁课堂演讲/试讲、个人报告、正式 `v1.0.0` 稳定版与课程答辩仍由人工完成，AI 不能代签。

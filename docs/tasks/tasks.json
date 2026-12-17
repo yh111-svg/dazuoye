@@ -20,7 +20,7 @@
     {"id": "S2", "name": "模块化与可靠性底座", "status": "review", "window": "2026-12-17—2026-12-22", "exit": "原生ES模块可运行、v1→v2迁移、防覆盖/可撤销、保存修复、基础测试"},
     {"id": "S3", "name": "规则驱动的设计智能", "status": "review", "window": "2026-12-16实现并自测（原计划2026-12-23—2026-12-29）", "exit": "规则库、硬软校验、透明评分、至少3个有区别候选、对比采纳与解释"},
     {"id": "S4", "name": "场景可执行性与交付闭环", "status": "review", "window": "2026-12-17实现并自测（原计划2026-12-30—2027-01-05）；人工复核/试讲待完成", "exit": "房间级场景就绪度、预算约束一致、BOM CSV、离线报告"},
-    {"id": "S5", "name": "全链路验证与正式上线", "status": "pending", "window": "2027-01-06—2027-01-09", "exit": "端到端回归与缺陷修复、指标对比、发布/回滚/Pages复核"},
+    {"id": "S5", "name": "全链路验证与发布候选", "status": "review", "window": "2026-12-17 AI执行并发布 rc.1（原计划2027-01-06—2027-01-09）；人工复核/正式稳定版门禁待完成", "exit": "端到端回归与缺陷修复、指标对比、发布/回滚/Pages复核；AI候选交付不冒充正式v1.0"},
     {"id": "S6", "name": "结题材料与答辩演练", "status": "pending", "window": "2027-01-06—答辩日", "exit": "个人报告、演示与问答、PPT/讲稿、黄篁主讲记录"}
   ],
   "tasks": [
@@ -193,34 +193,34 @@
       "acceptance": "输入→候选→采纳→审查→导出整条路径可用；报告可离线看；黄篁组织第一次试讲并产出改进项。", "evidence": ["docs/evidence/STG-04.md", "docs/handoffs/2026-12-17-stage-04.md", "docs/evidence/logs/stage4-online.txt"]
     },
     {
-      "id": "S5-P3-01", "stage": "S5", "title": "建立并执行浏览器端到端回归与部署健康检查", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
-      "reviewer": "乔铭宇（P0发布门禁复核）", "status": "todo", "priority": "P0", "due": "2027-01-07",
+      "id": "S5-P3-01", "stage": "S5", "title": "建立并执行浏览器端到端回归与部署健康检查", "role": "P3", "owner": "黄篁", "executor": "受项目组指令的AI协作助手（阶段5回归与部署健康自测）；黄篁本人复核待完成",
+      "reviewer": "乔铭宇（P0发布门禁复核）", "status": "review", "priority": "P0", "due": "2027-01-07",
       "dependsOn": ["S4-P0-02"], "deliverables": ["可复现浏览器检查脚本/清单", "Edge/Chrome可用性证据、窄屏与离线报告证据"],
-      "acceptance": "真实点击主流程、导入坏档、采纳后撤销、下载检查；控制台无相关错误；记录浏览器版本和结果，不把脚本未跑算通过。", "evidence": []
+      "acceptance": "真实点击主流程、导入坏档、采纳后撤销、下载检查；控制台无相关错误；记录浏览器版本和结果，不把脚本未跑算通过。", "evidence": ["docs/evidence/STG-05.md", "docs/evidence/logs/stage5-regression-stage2.txt", "docs/evidence/logs/stage5-regression-stage3.txt", "docs/evidence/logs/stage5-regression-stage4.txt"]
     },
     {
-      "id": "S5-P0-01", "stage": "S5", "title": "前后对比与算法指标复核", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
-      "reviewer": "甘晨阳（P4数据/统计复核）", "status": "todo", "priority": "P1", "due": "2027-01-08",
+      "id": "S5-P0-01", "stage": "S5", "title": "前后对比与算法指标复核", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（阶段5基准与原型计时）；乔铭宇本人复核待完成",
+      "reviewer": "甘晨阳（P4数据/统计复核）", "status": "review", "priority": "P1", "due": "2027-01-08",
       "dependsOn": ["S5-P3-01"], "deliverables": ["原型与v1功能/规则正确性/候选差异/耗时对比表"],
-      "acceptance": "数字来自可重复测量；列条件、中位数/范围或明确口径；不编造用户满意度/商业收益。", "evidence": []
+      "acceptance": "数字来自可重复测量；列条件、中位数/范围或明确口径；不编造用户满意度/商业收益。", "evidence": ["docs/evidence/STG-05.md", "docs/evidence/logs/stage5-benchmark.txt", "docs/evidence/logs/stage5-prototype-browser.txt"]
     },
     {
-      "id": "S5-P1-01", "stage": "S5", "title": "边界/对抗输入与性能修复", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
-      "reviewer": "何祉瑞（P4失败提示/状态复核）", "status": "todo", "priority": "P0", "due": "2027-01-08",
+      "id": "S5-P1-01", "stage": "S5", "title": "边界/对抗输入与性能修复", "role": "P1", "owner": "甘晨阳", "executor": "受项目组指令的AI协作助手（阶段5实现与边界/规模测试）；甘晨阳本人复核待完成",
+      "reviewer": "何祉瑞（P4失败提示/状态复核）", "status": "review", "priority": "P0", "due": "2027-01-08",
       "dependsOn": ["S4-P1-01"], "deliverables": ["压力/退化用例与修复", "最终核心测试报告"],
-      "acceptance": "无解、极小/极大预算、空房间、旋转、同分等不崩溃不编造；性能目标在约定环境记录达成或如实说明差距。", "evidence": []
+      "acceptance": "无解、极小/极大预算、空房间、旋转、同分等不崩溃不编造；性能目标在约定环境记录达成或如实说明差距。", "evidence": ["docs/evidence/STG-05.md", "tests/stage5-hardening.test.mjs", "docs/evidence/logs/stage5-node-tests.txt"]
     },
     {
-      "id": "S5-P2-01", "stage": "S5", "title": "响应式、可访问性与交互回归收尾", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
-      "reviewer": "黄篁（P4多视口走查）", "status": "todo", "priority": "P0", "due": "2027-01-08",
+      "id": "S5-P2-01", "stage": "S5", "title": "响应式、可访问性与交互回归收尾", "role": "P2", "owner": "何祉瑞", "executor": "受项目组指令的AI协作助手（阶段5响应式/可访问性修复与审计）；何祉瑞本人复核待完成",
+      "reviewer": "黄篁（P4多视口走查）", "status": "review", "priority": "P0", "due": "2027-01-08",
       "dependsOn": ["S4-P2-01"], "deliverables": ["主要视口截图与修复", "交互回归和已知问题清单"],
-      "acceptance": "无阻断性溢出/遮挡/状态错乱；关键错误可理解；诚实列出浏览器/键盘/窄屏支持范围。", "evidence": []
+      "acceptance": "无阻断性溢出/遮挡/状态错乱；关键错误可理解；诚实列出浏览器/键盘/窄屏支持范围。", "evidence": ["docs/evidence/STG-05.md", "docs/evidence/logs/stage5-release-audit-summary.json", "tests/browser/stage5-release-audit.mjs"]
     },
     {
-      "id": "S5-P0-02", "stage": "S5", "title": "候选发布验收、版本tag、Pages核验与回滚演练", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
-      "reviewer": "甘晨阳、何祉瑞、黄篁会签；至少甘晨阳独立复核", "status": "todo", "priority": "P0", "due": "2027-01-09",
+      "id": "S5-P0-02", "stage": "S5", "title": "候选发布验收、版本tag、Pages核验与回滚演练", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（阶段5候选发布、线上核验、回滚演练）；乔铭宇本人复核及成员会签待完成",
+      "reviewer": "甘晨阳、何祉瑞、黄篁会签；至少甘晨阳独立复核", "status": "review", "priority": "P0", "due": "2027-01-09",
       "dependsOn": ["S5-P1-01", "S5-P2-01", "S5-P0-01"], "deliverables": ["CHANGELOG/发布说明、版本tag", "线上URL/HTTP/截图证据", "回滚方式与验证"],
-      "acceptance": "验收清单有证据；失败门禁可回滚；不将草稿/未审提交标为v1.0。", "evidence": []
+      "acceptance": "验收清单有证据；失败门禁可回滚；不将草稿/未审提交标为v1.0。", "evidence": ["docs/evidence/STG-05.md", "CHANGELOG.md", "docs/evidence/logs/stage5-online.txt"]
     },
     {
       "id": "S6-P0-01", "stage": "S6", "title": "个人报告模板、贡献核对表与答辩证据清单", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",

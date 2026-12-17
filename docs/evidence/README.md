@@ -8,7 +8,7 @@
 | S2 模块与可靠性 | [STG-02](STG-02.md) | 2026-12-16 | AI 协作助手实现并自测：12 核心单测、14 步真实 Edge/CDP 验收、4 张实测截图；8 项任务 `review`，待责任人复核 |
 | S3 智能规则与候选 | [STG-03](STG-03.md)、[算法实验](algorithms.md)、[原始日志](logs/stage3-experiment.txt) | 2026-12-16 | AI 协作助手实现并自测：30 核心单测（含旧 12）、7 步真实浏览器验收、9 张 stage3 截图；8 项 S3 任务 `review`，待责任人复核 |
 | S4 场景与交付闭环 | [STG-04](STG-04.md)、[可复算实验](logs/stage4-experiment.txt)、`logs/stage4-*`、15 张 `assets/stage4-*.png`、`downloads/` | 2026-12-17 | AI 协作助手实现并自测：58 核心单测（新增28）、9 步真实 Edge/CDP 验收、旧 stage2 14 步/stage3 7 步回归、真实 HTML/CSV 下载与移动端；发布后公网只读烟测通过（v0.4.0、10/1/1、BOM对账、预览实绘、390px），见[公网日志](logs/stage4-online.txt)；6 项S4实现任务review、闭环演示任务in_progress（人工试讲待完成） |
-| S5 全链路与上线 | STG-05（待执行） | — | 待最终回归 |
+| S5 全链路与发布候选 | [STG-05](STG-05.md)、`logs/stage5-*`、`assets/stage5-*.png`、[候选更新说明](../../CHANGELOG.md) | 2026-12-17 | AI 协作助手完成防御性修复、**67/67** Node 测试、旧阶段 2/3/4 真实 Edge 回归 14/7/9 步、五视口与真实键盘审计、可重复性能/原型量级对照、候选标签 `v1.0.0-rc.1` 与公网/回滚记录；5 项 S5 任务均为 `review`，正式稳定版、成员复核、独立评审和试讲待人工 |
 | S6 结题答辩 | STG-06（待执行） | — | 黄篁主讲证据/报告/复盘 |
 | 算法实验 | [algorithms.md](algorithms.md)、[原始输出](logs/stage3-experiment.txt)、[可重跑脚本](../../tools/stage3-experiment.mjs) | 2026-12-16 | 偏好×预算真实函数实验与复算；结论与失败边界均公开 |
 
