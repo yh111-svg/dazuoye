@@ -84,7 +84,7 @@ Edge 可能输出与页面无关的浏览器内部导入器/任务管理器提�
 
 ## 7. 阶段 5 候选发布与回滚记录
 
-实际目标提交、标签、Pages 构建、匿名响应、真实 Edge 线上截图与回滚演练统一在 [STG-05 第 8 节](evidence/STG-05.md#8-发布附记) 与 [公网日志](evidence/logs/stage5-online.txt) 回填。发布前本节不声称 rc.1 已经在公网生效。
+2026-12-17 已执行候选发布并实测：tag `v1.0.0-rc.1` 指向 `89ee140`，GitHub Actions Pages 构建 [`50068692340`](https://github.com/yh111-svg/dazuoye/actions/runs/50068692340) 成功；匿名响应与真实 Edge/CDP 禁用缓存复核确认线上 `1.0.0-rc.1 / 生成器1.1.0`，无本站之外资源请求。实际目标提交、标签、HTTP 数据、三张公网截图及回滚演练统一在 [STG-05 第 8 节](evidence/STG-05.md#8-发布附记)、[公网日志](evidence/logs/stage5-online.txt) 与 [回滚日志](evidence/logs/stage5-rollback.txt)。这是 AI 自测的发布候选，不是人工会签或正式稳定版。
 
 - **静态健康检查**：匿名请求线上首页、`src/app.mjs` 与 `CHANGELOG.md`（若应为新版本）状态码/内容；核对线上 `window.__zhiju.version = 1.0.0-rc.1`、生成器 `1.1.0`；Page 资源均本站、无外部脚本、无运行时/资源错误；默认示例 7房/31家具/23设备、评分/候选/就绪度/BOM 对账仍正确。
 - **真实用户路径**：禁用缓存后以临时 Edge 打开公网，点击“就绪与交付”，点击报告预览并确认 iframe 实际内容可见，切 390×844 确认交付卡片无横向溢出；保留三张公网截图和日志。只读烟测脚本为 [`stage4-online-smoke.mjs`](../tests/browser/stage4-online-smoke.mjs)，用 `ZHIJU_CDP` 指定临时 Edge 的调试地址；其历史文件名为阶段 4 沿用，期望已更新到 rc.1，不冒称新增云端写入测试。

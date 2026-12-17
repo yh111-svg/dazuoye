@@ -1,3 +1,12 @@
-阶段 5 公网核验：待发布
-本文件仅作为发布前文档链接的占位，提交产生后以真实匿名 HTTP、Pages 构建与 Edge 线上烟测输出替换。
-不得把本占位当作线上已通过。
+阶段 5 公网核验（2026-12-17，Asia/Shanghai）
+目标：GitHub Pages main @ 89ee140afdc05c79033d990569d034f2d9bef012；Pages 构建 success（run 50068692340）；新 Edge/CDP 禁缓存，只读烟测。
+PUBLIC_SNAPSHOT {"href":"https://yh111-svg.github.io/dazuoye/?online-smoke=1797515609994","title":"智居设计 · 智能家居设计系统","version":"1.0.0-rc.1","rooms":7,"furniture":31,"devices":23,"generatorVersion":"1.1.0","budgetMode":"hard","policyEnforced":false,"candidates":4,"readinessCounts":{"ready":10,"partial":1,"not-ready":1},"readinessTotal":12,"bomOk":true,"bomTotal":78647,"reconciled":true,"deliveryButton":"🧾 就绪与交付","readinessCount":"10/12 就绪"}
+PUBLIC_UI {"cards":12,"partial":1,"notReady":1,"summary":"统一目录合计 ¥78,647 家具 ¥64,000 · 设备 ¥14,647 分区 BOM 47 行 7 个分区 · 全部已分区 金额对账 一致 明细合计 ¥78,647 本清单采用固定目录展示价（非实时报价、非采购承诺）。标准目录项按系统目录价计价；若导入文档为某对象保存了不同价格，则沿用文档价格以确保与界面及候选成本同源。 清单包含 31 件家具、23 个设备；界面汇总、候选成本与此处使用同一目录价函数。","hidden":false,"overflow":-1,"externalResources":[]}
+  screenshot stage4-online-desktop.png
+PUBLIC_PREVIEW {"open":true,"height":808.15625,"textLength":6613,"scripts":0,"hasTitle":true}
+  screenshot stage4-online-preview.png
+PUBLIC_MOBILE {"innerWidth":390,"docWidth":390,"asideWidth":390,"asideScroll":390,"deliveryWidth":390,"deliveryScroll":390,"buttons":[177,177,360]}
+  screenshot stage4-online-mobile.png
+
+STAGE 4 PUBLIC SMOKE PASSED
+smoke_exit=0

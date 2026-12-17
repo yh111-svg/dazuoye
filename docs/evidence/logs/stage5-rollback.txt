@@ -1,0 +1,98 @@
+阶段 5 回滚演练（2026-12-17；隔离临时 worktree；不改主工作区、不推送回滚提交）
+候选 tag: v1.0.0-rc.1 -> 89ee140afdc05c79033d990569d034f2d9bef012
+候选包含两笔：c553941（实现/证据）+ 89ee140（文档）；在临时 detached worktree 依次 revert --no-commit。
+worktree=C:\Users\leo15\AppData\Local\Temp\zhiju-stage5-rollback-8fcc5c12
+git.exe : Preparing worktree (detached HEAD 89ee140)
+所在位置 行:1 字符: 706
++ ... $wt"); $out=(& git worktree add --detach $wt v1.0.0-rc.1 2>&1 | Out-S ...
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Preparing workt...d HEAD 89ee140):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+HEAD is now at 89ee140 docs(stage5): record release candidate evidence, handoff and rollback plan
+revert_exit=0
+tree_equals_previous_accepted_86a548f_exit=0
+reverted_worktree_status_sample:
+D  CHANGELOG.md
+M  README.md
+M  docs/deploy.md
+M  docs/evidence/README.md
+M  docs/evidence/STG-04.md
+D  docs/evidence/STG-05.md
+M  docs/evidence/assets/stage2-3d.png
+M  docs/evidence/assets/stage2-desktop.png
+M  docs/evidence/assets/stage2-mobile-plan.png
+M  docs/evidence/assets/stage2-mobile.png
+version_after_revert:
+const APP_VERSION = '0.4.0';
+✔ catalog: 27 furniture, 15 devices, 8 rooms; keys match types; legacy snapshot counts (0.8643ms)
+✔ schema v2: valid document is normalized, display fields corrected, not mutated (1.2199ms)
+✔ schema v2: top-level contract, budget boundaries, priorities and names (1.185ms)
+✔ schema v2: malformed rooms are rejected with path-specific errors (1.2947ms)
+✔ schema v2: furniture and device field constraints (0.534ms)
+✔ migration: raw old storage and version:1 exports preserve geometry and prices (0.5972ms)
+✔ import parsing and serialization: round trip, invalid JSON, unknown/suffixed fields (0.6786ms)
+✔ storage: valid v2 saves only to new key; failures are explicit and non-writing (0.5484ms)
+✔ storage: read order, legacy is read-only, corrupt records preserved and rejected (0.4392ms)
+✔ geometry: round trips, rotation-aware bounds and hit helpers (0.5022ms)
+✔ random: deterministic, seed-sensitive, uniform range (0.3697ms)
+✔ plan form: controlled budget/name parsing matches the v2 contract (18.5798ms)
+✔ 硬预算模式：显式版本、策略枚举与非法选项拒绝 (2.6747ms)
+✔ 默认仍为 soft：不改变阶段 3 候选数量、金额、评分与排除结果 (34.8563ms)
+✔ 无目标预算的 hard：不启用撤下约束，四个比较候选仍公开 (7.9205ms)
+✔ 估算预算 ¥50,000 诚实返回无可行候选：最低 ¥50,418，缺口 ¥418 (3.4284ms)
+✔ 精确边界：预算为最低目录价时可行；¥0 和 ¥1 均如实拒绝 (8.6611ms)
+✔ 逐步放宽预算：候选总价不超过目标、只有一个预算候选、金额单调且账实相符 (25.2994ms)
+✔ 硬预算不拆掉基本生活配置：每房核心家具、餐椅/床头柜保留下限，关键设备 ID 原样保留 (26.6109ms)
+✔ 硬预算可撤边界：最后一套客厅座椅与最后一组基础家具不可撤；可选择撤下多项改善型家具 (1.245ms)
+✔ 较高预算：硬约束过滤所有超支候选后按评分重排，差一元仍可筛除低分高配 (4.8271ms)
+✔ 相同种子和预算可复现：所有候选的文档、变更、排名和说明逐项一致 (5.0566ms)
+✔ 统一 BOM：示例 31 件家具 + 23 个设备聚合为 47 行，七个分区与核心总价逐分对账 (20.6379ms)
+✔ 同区同类同价同名的对象聚合，但保留对象 ID 可回溯；金额与数量均不丢 (1.2459ms)
+✔ 导入文档保存价沿用统一口径：总价、汇总和明细同步变化 (1.9414ms)
+✔ 无归属对象进入未分区行：总价不丢、分区不误算，越界硬冲突仍由规则层独立诊断 (1.7758ms)
+✔ 共享边界/房间之外设备不归任何房间；仅唯一包含时归区 (0.5399ms)
+✔ 中文 CSV：UTF-8 BOM、CRLF、表头+明细行，所有文本转义并防公式注入 (1.2147ms)
+✔ 无效输入返回可解释的失败对象，不抛异常；导出无效 BOM 才显式拒绝 (0.5333ms)
+✔ 报告元数据、转义函数和稳定文件名 (5.0041ms)
+✔ 完整离线 HTML：单文件内联样式、无脚本无外链，包含摘要/评分/规则/场景/BOM 全章节 (31.5381ms)
+✔ 报告只快照当前文档：换方案后不泄露上一位名称、对象或金额 (6.6542ms)
+✔ 用户可控文本全部转义：方案名、房名、设备名与提示不注入 HTML/脚本 (1.9028ms)
+✔ 硬冲突方案仍可导出诊断快照，但明确警告总分仅供诊断、不可当作可行推荐 (2.3748ms)
+✔ 无效文档拒绝生成并给出可读错误；允许已合法输入的 JSON 往返结果 (1.5821ms)
+✔ 场景引擎元数据：版本、十条定义、唯一 ID、状态与静态边界声明 (1.5237ms)
+✔ 示例文档：逐房与全屋共 12 项，就绪 10 / 部分 1 / 未就绪 1，缺项以实际设备为准 (2.8369ms)
+✔ 设备唯一归属：共享边界记歧义，房外记未放置，不跨房借用或重复计入 (0.8072ms)
+✔ 缺失必需项未满足时，即使可选设备齐全也只按 required 判定；未知房型不生成房间场景 (0.5439ms)
+✔ 无效输入明确返回 invalid-input，不抛异常、不编造场景结果 (0.3162ms)
+✔ 规则目录：版本、数量、唯一性、软硬分类与启发式声明完整 (1.7532ms)
+✔ 校验器：真实示例零硬错误四项软建议，返回排序稳定、可读且不修改输入 (14.8669ms)
+✔ H-GEO-01：房间实质重叠报硬错误，小于等于 0.02 m 只是贴边容差 (0.4814ms)
+✔ H-GEO-02：越界与旋转后外包盒超界报错，边界容差内仍可行 (0.4626ms)
+✔ H-GEO-03/H-GEO-04：设备点位越界、实体家具重叠；flat 家具与容差贴边不报硬冲突 (0.539ms)
+✔ S-FURN-01 / S-LIGHT-01 / S-CONF / S-HUB：按房型和全屋覆盖逐项提醒 (0.3744ms)
+✔ S-CLEAR-01：只按非 flat 的保守占地代理计算，超过 0.58 才提示 (0.4273ms)
+✔ S-WET-01 与五项安全、照明、空调、窗帘规则可按真实 objectIds 解释 (2.9637ms)
+✔ 预算仅作软偏好：超出一元提示且仍可行，等于预算不提示；规则不改输入或价格 (8.3841ms)
+✔ 评分：预算适配公式分段连续单调、无穷边界有限且低预算仍保持更便宜更高分 (0.4282ms)
+✔ 评分：公开权重每行和为 100，未设预算剔除并按剩余权重归一，明细可复算 (4.7491ms)
+✔ 评分：示例四维分可解释，舒适/安全覆盖缺项、空间与硬错误边界正确 (2.8307ms)
+✔ 生成器：确定性四候选只读、排名降序、schema 与硬约束保持、变更金额账实相符 (11.8511ms)
+✔ 生成器：四类候选语义可审计，舒适/安全补缺后相应维度提升，预算候选不乱删基础设备 (5.2461ms)
+✔ 生成器：更紧预算先撤可选家具/舒适设备但保留照明与防护点位；预算候选不重复已有改动 (4.5003ms)
+✔ 生成器：相同种子可复现、不同种子只改变新对象 ID/坐标，原文档 ID 稳定 (11.6128ms)
+✔ 生成器：优先级与目标预算显著影响推荐；预算、舒适、安全在典型设置各自首位 (57.9388ms)
+✔ 生成器：无房间、缺 schema 字段、原始硬冲突均明确拒绝且不编造候选 (1.2252ms)
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 574.7276
+
+regression_after_revert_reporter_exit=0
+temporary_worktree_removed_exit=0
+D:/deepseek工作区/期末小组作业/dazuoye 89ee140 [main]
+主工作区/远端引用未改变；没有推送回滚提交。

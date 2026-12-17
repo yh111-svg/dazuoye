@@ -159,8 +159,22 @@ node tools/validate-repo.mjs
 
 ### 8.1 候选提交、标签与 Pages
 
-待完成发布后回填实际提交、标签目标、Pages 构建状态、HTTP 与内容哈希。此节未回填前，本文件只证明本地测试与本地候选可运行；不宣称公网已经切换至 rc.1。
+**已发布并实测（2026-12-17，Asia/Shanghai）。** 候选版本为 `1.0.0-rc.1`，生成器仍为 `1.1.0`。
+
+- **候选提交与标签**：annotated tag `v1.0.0-rc.1` 的标签对象为 `d8feb65441f33feec8df3b5164c98b1c941e75a6`，解引用目标为 `89ee140afdc05c79033d990569d034f2d9bef012`；`git ls-remote --tags origin` 已核对远端标签对象与目标。该目标包含实现/证据提交 `c553941b94942731bcceea605b1710195c59cb9e` 与发布文档提交 `89ee140`。标签不移动；本节回填与后续发布附记提交只更新文档，不改变标签所指候选树或应用版本。
+- **Pages 构建**：GitHub Actions `pages build and deployment`，run [`50068692340`](https://github.com/yh111-svg/dazuoye/actions/runs/50068692340)，`head_sha=89ee140afdc05c79033d990569d034f2d9bef012`，`status=completed`、`conclusion=success`。Pages 由 `main` 的仓库根目录直接发布，无构建步骤或第三方运行时。
+- **匿名部署健康检查**：对 `https://yh111-svg.github.io/dazuoye/` 匿名请求，首次轮询仍为旧页面，约 30 秒后核对到 `src/app.mjs` HTTP 200、59,063 字节且含 `1.0.0-rc.1`；`CHANGELOG.md` HTTP 200、5,516 字节且含 rc.1 说明。这里记录的是当时实际响应，不以本地通过推断公网已更新。
+- **真实 Edge 公网复核**：在全新临时 profile 启动 Edge 138.0.3351.95/CDP，禁用缓存后运行只读烟测 [`stage4-online-smoke.mjs`](../../tests/browser/stage4-online-smoke.mjs)（历史文件名沿用，期望已改为 rc.1）；原始输出见 [stage5-online.txt](logs/stage5-online.txt)。`PUBLIC_SNAPSHOT` 读到 `version=1.0.0-rc.1`、`generatorVersion=1.1.0`、默认示例 7 房间/31 家具/23 设备、`budgetMode=hard`、`policyEnforced=false`、4 个候选、场景就绪 10 项、部分就绪 1 项、未就绪 1 项、合计 ¥78,647 且 BOM 对账一致。`PUBLIC_UI` 读到 12 张就绪卡的汇总、交付区可见、外部资源请求为 0；390px 下页面/左右栏/交付卡宽度均为 390，按钮宽 177/177/360 且交付卡可滚动。报告预览真实渲染，iframe 文本长度 6,613、脚本 0。三张公网实拍已人工查看：[桌面](assets/stage5-online-desktop.png)、[报告预览](assets/stage5-online-preview.png)、[390px 移动交付区](assets/stage5-online-mobile.png)。
+
+以上证明 rc.1 在候选提交对应的 GitHub Pages 地址可匿名访问并完成关键只读路径；不表示四名成员复核、独立评审、全组试讲或正式稳定版 `v1.0.0` 已通过。
 
 ### 8.2 回滚方式与演练
 
-发布后回填真实回滚演练命令、结果、前一已验收版本可恢复性及不移动基线 tag 的核验。
+正式发生故障时由维护者确认后执行 `git revert <坏提交>` 并推送为新提交，不强推 `main`、不移动已发布标签；紧急降级优先用前一个已验收 Pages 构建或同版本本地副本，并明示降级。本次没有实际撤销线上候选。
+
+2026-12-17 已在不影响主工作区的 detached 临时 worktree 中真实演练，原始输出见 [stage5-rollback.txt](logs/stage5-rollback.txt)：
+
+1. 从 `v1.0.0-rc.1`（`89ee140`）建立隔离 worktree，执行 `git revert --no-commit 89ee140 c553941`，反向应用发布文档与实现两笔提交，exit 0，无冲突。
+2. `git diff --exit-code 86a548f --` exit 0：回滚后的工作树与此前已验收的阶段 4 提交 `86a548f` 完全一致；`src/app.mjs` 回到 `APP_VERSION = '0.4.0'`。
+3. 用回滚树运行旧核心/阶段 3/硬预算/平台/场景六套 Node 测试，**58/58 pass**、exit 0。
+4. `git worktree remove --force` 清理临时目录；主工作区、远端 `main`、`v1.0.0-rc.1` 与原始基线标签均未改动，也未推送回滚提交。本演练验证可恢复性，不将演练当成实际生产回滚。

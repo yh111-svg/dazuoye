@@ -220,7 +220,7 @@
       "id": "S5-P0-02", "stage": "S5", "title": "候选发布验收、版本tag、Pages核验与回滚演练", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（阶段5候选发布、线上核验、回滚演练）；乔铭宇本人复核及成员会签待完成",
       "reviewer": "甘晨阳、何祉瑞、黄篁会签；至少甘晨阳独立复核", "status": "review", "priority": "P0", "due": "2027-01-09",
       "dependsOn": ["S5-P1-01", "S5-P2-01", "S5-P0-01"], "deliverables": ["CHANGELOG/发布说明、版本tag", "线上URL/HTTP/截图证据", "回滚方式与验证"],
-      "acceptance": "验收清单有证据；失败门禁可回滚；不将草稿/未审提交标为v1.0。", "evidence": ["docs/evidence/STG-05.md", "CHANGELOG.md", "docs/evidence/logs/stage5-online.txt"]
+      "acceptance": "验收清单有证据；失败门禁可回滚；不将草稿/未审提交标为v1.0。", "evidence": ["docs/evidence/STG-05.md", "CHANGELOG.md", "docs/evidence/logs/stage5-online.txt", "docs/evidence/logs/stage5-rollback.txt", "docs/evidence/assets/stage5-online-desktop.png", "docs/evidence/assets/stage5-online-preview.png", "docs/evidence/assets/stage5-online-mobile.png"]
     },
     {
       "id": "S6-P0-01", "stage": "S6", "title": "个人报告模板、贡献核对表与答辩证据清单", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
