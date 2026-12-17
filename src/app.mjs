@@ -1,7 +1,7 @@
 // 智居设计浏览器入口：状态编排、受控编辑、撤销/持久化与导入导出。
 // 纯数据规则在 core/，绘制细节在 render/。本文件只负责把两者接到真实 DOM 与事件。
 import {
-  FONT, FURN_LIST, FURN_MAP, DEV_LIST, DEV_MAP, ROOM_TYPES, ROOM_PRESETS, SCENES,
+  FONT, FURN_LIST, FURN_MAP, DEV_LIST, DEV_MAP, ROOM_TYPES, ROOM_PRESETS,
 } from './core/catalog.mjs';
 import {
   clamp, snapToGrid, worldToScreen, screenToWorld, distance, aabbOf, rectsOverlap, toLocal, handlePos,
@@ -15,8 +15,12 @@ import { autoLayoutRoom } from './core/layout.mjs';
 import { validateDocument } from './core/validate.mjs';
 import { scoreDocument } from './core/score.mjs';
 import { generateCandidates } from './core/generate.mjs';
+import { evaluateScenarios } from './scenarios/readiness.mjs';
+import { buildBom, bomToCsv } from './platform/bom.mjs';
+import { buildReportHtml, suggestedReportFileName } from './platform/report.mjs';
 import { parseBudgetInput, formatBudgetInput, validatePlanName, priorityLabel } from './ui/plan-form.mjs';
 import { renderDiagnostics, renderScorecard, renderCandidates } from './ui/advisor-view.mjs';
+import { renderReadiness, renderDeliverySummary } from './ui/delivery-view.mjs';
 import { createScene2D } from './render/scene2d.mjs';
 import { createScene3D } from './render/scene3d.mjs';
 import { rrPath } from './render/shapes2d.mjs';
@@ -42,6 +46,10 @@ let storageWriteBlocked = false;
 let saveStatusKind = 'pending';
 const planErrors = { name: null, budget: null, priority: null };
 let latestAdvisor = null;
+let budgetMode = 'hard';
+let latestDelivery = null;
+let lastPreviewSignature = null;
+const APP_VERSION = '0.4.0';
 
 const canvas = $('cv');
 const ctx = canvas.getContext('2d');
@@ -625,30 +633,12 @@ function renderProps() {
   $('p-dup').addEventListener('click', duplicateSelected); $('p-del').addEventListener('click', deleteSelected);
 }
 
-/* ---------------- 统计、场景、建议、预算 ---------------- */
+/* ---------------- 统计、建议、预算 ---------------- */
 
 function renderStats() {
   const area = state.rooms.reduce((a, r) => a + r.w * r.h, 0);
   $('stats').innerHTML =
     '<div class="stats"><div class="stat"><b>' + area.toFixed(1) + '<small>㎡</small></b><span>建筑总面积</span></div><div class="stat"><b>' + state.rooms.length + '<small>间</small></b><span>房间数量</span></div><div class="stat"><b>' + state.items.length + '<small>件</small></b><span>家具数量</span></div><div class="stat"><b>' + state.devices.length + '<small>个</small></b><span>智能设备</span></div></div>';
-}
-function buildScenes() {
-  const types = new Set(state.devices.map(d => d.type));
-  return SCENES.map(sc => {
-    const actions = sc.actions.filter(a => types.has(a.type));
-    return { name: sc.name, icon: sc.icon, trigger: sc.trigger, actions, active: actions.length > 0 };
-  }).sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
-}
-function renderScenes() {
-  const list = buildScenes();
-  $('scene-count').textContent = list.filter(s => s.active).length + ' / ' + list.length;
-  let html = '';
-  list.forEach(sc => {
-    html += '<div class="scene' + (sc.active ? '' : ' off') + '"><div class="hd"><span>' + sc.icon + '</span><span>' + sc.name + '</span><span class="tag">' + (sc.active ? '可联动 ' + sc.actions.length + ' 项' : '未配置') + '</span></div><div class="tg">触发：' + sc.trigger + '</div>';
-    html += sc.active ? '<ul>' + sc.actions.map(a => '<li>' + a.text + '</li>').join('') + '</ul>' : '<div class="tg" style="margin-top:6px">添加对应设备后自动启用该场景。</div>';
-    html += '</div>';
-  });
-  $('scenes').innerHTML = html;
 }
 function buildSuggestions() {
   const types = new Set(state.devices.map(d => d.type));
@@ -718,7 +708,7 @@ function computeAdvisor() {
   const document = captureDocument();
   const validation = validateDocument(document);
   const evaluation = scoreDocument(document, { validation });
-  const generation = generateCandidates(document);
+  const generation = generateCandidates(document, { budgetMode });
   return { validation, evaluation, generation };
 }
 
@@ -744,8 +734,11 @@ function getAdvisorSnapshot() {
     counts: latestAdvisor.validation.counts,
     issues: latestAdvisor.validation.issues.map(({ id, ruleId, severity, title, message, suggestion, objectIds }) => ({ id, ruleId, severity, title, message, suggestion, objectIds })),
     evaluation: latestAdvisor.evaluation,
+    budgetMode: g.budgetMode ?? budgetMode,
+    budgetPolicy: g.budgetPolicy ?? null,
     generation: g.ok ? {
       ok: g.ok, status: g.status, seed: g.seed, generatorVersion: g.generatorVersion,
+      budgetMode: g.budgetMode ?? budgetMode, budgetPolicy: g.budgetPolicy ?? null,
       candidates: g.candidates.map(c => ({
         id: c.id, profile: c.profile, profileLabel: c.profileLabel, title: c.title, rank: c.rank,
         score: c.evaluation.score, totalYuan: c.totalYuan, deltaYuan: c.deltaYuan,
@@ -753,7 +746,7 @@ function getAdvisorSnapshot() {
         changes: c.changes.map(change => ({ action: change.action, name: change.name, roomId: change.roomId, deltaYuan: change.deltaYuan })),
       })),
       excluded: g.excluded,
-    } : { ok: false, status: g.status, reason: g.reason, errors: g.errors || [], candidates: [], excluded: [] },
+    } : { ok: false, status: g.status, reason: g.reason, errors: g.errors || [], candidates: [], excluded: g.excluded || [] },
   });
 }
 
@@ -797,7 +790,135 @@ function locateAdvisorIssue(issueId) {
   toast(`已在 2D 中定位「${issue.title}」的关联对象`);
 }
 
-function refreshRight() { renderProps(); renderStats(); renderScenes(); renderSuggestions(); renderBudget(); renderAdvisor(); }
+/* ---------------- 场景就绪度、分区 BOM 与离线报告 ---------------- */
+
+function setDeliveryFeedback(kind, text) {
+  const el = $('delivery-feedback');
+  el.className = 'delivery-feedback ' + (kind || '');
+  el.dataset.kind = kind || '';
+  el.textContent = text || '';
+  el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+}
+
+function renderDelivery() {
+  const document = captureDocument();
+  const readiness = evaluateScenarios(document);
+  const bom = buildBom(document);
+  latestDelivery = { budgetMode, readiness, bom };
+  $('readiness-count').textContent = readiness.ok
+    ? `${readiness.counts.ready}/${readiness.total} 就绪`
+    : '不可用';
+  $('readiness-count').className = 'cnt' + (readiness.ok && readiness.counts.ready === readiness.total ? '' : ' warn');
+  $('readiness').innerHTML = renderReadiness(readiness);
+  $('delivery-summary').innerHTML = renderDeliverySummary(bom);
+  const stale = $('preview-stale');
+  const dialog = $('report-preview');
+  stale.hidden = !(dialog.open && lastPreviewSignature !== null && snapshotText() !== lastPreviewSignature);
+}
+
+function getDeliverySnapshot() {
+  if (!latestDelivery) return null;
+  return structuredClone(latestDelivery);
+}
+
+function setBudgetMode(mode) {
+  if (mode !== 'hard' && mode !== 'soft') return;
+  if (budgetMode === mode) return;
+  budgetMode = mode;
+  refreshRight();
+  toast(mode === 'hard' ? '预算策略：严格预算（超预算候选不列入推荐）' : '预算策略：仅提示超支（候选可超预算，由你判断）');
+}
+
+function safeDeliveryBase(name) {
+  return String(name || '智居方案').replace(/[\\/:*?"<>|]/g, '_').replace(/\s+/g, ' ').trim().slice(0, 60) || '智居方案';
+}
+
+function downloadText(filename, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function currentReport() {
+  const document = captureDocument();
+  const now = new Date();
+  const html = buildReportHtml(document, { generatedAt: now.toISOString() });
+  return { document, html, now, filename: suggestedReportFileName(document.name, now) };
+}
+
+function exportBomCsv() {
+  try {
+    const document = captureDocument();
+    const bom = buildBom(document);
+    if (!bom.ok) throw new Error((bom.errors || ['计价失败']).join('；'));
+    const csv = bomToCsv(bom);
+    const filename = safeDeliveryBase(document.name) + '-BOM.csv';
+    downloadText(filename, csv, 'text/csv;charset=utf-8');
+    const message = `已导出 BOM CSV：${bom.rows.length} 行，目录合计 ¥${bom.totals.grandTotalYuan.toLocaleString('zh-CN')}（与当前方案同源）。`;
+    setDeliveryFeedback('success', message);
+    toast('BOM CSV 已导出，可在 Excel 中直接打开');
+    return true;
+  } catch (error) {
+    const message = 'BOM 导出失败：' + (error?.message || String(error));
+    setDeliveryFeedback('error', message);
+    toast(message);
+    return false;
+  }
+}
+
+function openReportPreview() {
+  try {
+    const report = currentReport();
+    const dialog = $('report-preview');
+    // 先显示模态层，再把新快照写入 iframe。Chromium 对关闭态 dialog 内
+    // 重写 srcdoc 后再次 showModal 可能只保留空白占位；先显示再写入实测正常。
+    if (!dialog.open) dialog.showModal();
+    $('report-frame').srcdoc = report.html;
+    $('report-preview-meta').textContent = `${report.document.name} · 生成于 ${report.now.toLocaleString('zh-CN')} · 自包含离线 HTML`;
+    lastPreviewSignature = snapshotText();
+    $('preview-stale').hidden = true;
+    const message = '已生成当前已采纳方案的单文件离线报告预览；未采纳的候选不会混入。';
+    setDeliveryFeedback('success', message);
+    return true;
+  } catch (error) {
+    const message = '报告预览失败：' + (error?.message || String(error));
+    setDeliveryFeedback('error', message);
+    toast(message);
+    return false;
+  }
+}
+
+function closeReportPreview() {
+  const dialog = $('report-preview');
+  if (dialog.open) dialog.close(); else dialog.removeAttribute('open');
+}
+
+function exportReportHtml() {
+  try {
+    const report = currentReport();
+    downloadText(report.filename, report.html, 'text/html;charset=utf-8');
+    const message = `已导出单文件离线报告：${report.filename}（仅包含当前已采纳方案）。`;
+    setDeliveryFeedback('success', message);
+    toast('HTML 报告已导出，可离线打开或随作业提交');
+    return true;
+  } catch (error) {
+    const message = '报告导出失败：' + (error?.message || String(error));
+    setDeliveryFeedback('error', message);
+    toast(message);
+    return false;
+  }
+}
+
+function refreshRight() {
+  renderProps(); renderStats(); renderSuggestions(); renderBudget(); renderAdvisor(); renderDelivery();
+}
 
 /* ---------------- 方案名称 / 预算 / 目标偏好受控表单 ---------------- */
 
@@ -950,7 +1071,13 @@ function initEvents() {
     $('sec-candidates').scrollIntoView({ behavior: 'smooth', block: 'start' });
     toast('已定位到当前方案的优化候选');
   });
+  $('btn-delivery').addEventListener('click', () => {
+    $('sec-readiness').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    toast('已定位到场景就绪度与交付导出');
+  });
   $('candidates').addEventListener('click', event => {
+    const modeButton = event.target.closest('button[data-budget-mode]');
+    if (modeButton && !modeButton.disabled) { setBudgetMode(modeButton.dataset.budgetMode); return; }
     const button = event.target.closest('button[data-apply-profile]');
     if (button && !button.disabled) applyCandidate(button.dataset.applyProfile);
   });
@@ -964,6 +1091,13 @@ function initEvents() {
   });
   $('btn-export').addEventListener('click', exportPNG);
   $('btn-save').addEventListener('click', exportJSON);
+  $('btn-bom-export').addEventListener('click', exportBomCsv);
+  $('btn-report-preview').addEventListener('click', openReportPreview);
+  $('btn-report-export').addEventListener('click', exportReportHtml);
+  $('btn-preview-close').addEventListener('click', closeReportPreview);
+  $('report-preview').addEventListener('click', event => {
+    if (event.target === $('report-preview')) closeReportPreview();
+  });
   $('btn-import').addEventListener('click', () => $('file-input').click());
   $('file-input').addEventListener('change', e => {
     if (e.target.files && e.target.files[0]) importJSON(e.target.files[0]);
@@ -1031,10 +1165,11 @@ function init() {
   updateUndoButtons();
   // getViewport 是只读观测口，供真实指针验收定位画布控制柄，不暴露可变状态。
   window.__zhiju = Object.freeze({
-    version: '0.3.0',
+    version: APP_VERSION,
     getDocument: () => captureDocument(),
     getViewport: () => ({ ...view }),
     getAdvisor: () => getAdvisorSnapshot(),
+    getDelivery: () => getDeliverySnapshot(),
     getSelection: () => selection ? { ...selection } : null,
     getViewMode: () => viewMode,
   });

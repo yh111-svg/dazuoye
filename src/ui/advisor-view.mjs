@@ -92,10 +92,51 @@ function renderChange(change, doc) {
   return `<li><span class="${change.action === 'add' ? 'add' : 'remove'}">${sign}</span> ${escapeHTML(change.name)}${where} <span class="change-price">${formatDelta(change.deltaYuan)}</span><small>${escapeHTML(change.reason)}</small></li>`;
 }
 
+const PROFILE_LABELS = { balanced: '原案评估', budget: '预算精简', comfort: '舒适升级', safety: '安全加固' };
+
+function renderBudgetPolicy(generation) {
+  const hard = generation?.budgetMode === 'hard';
+  const policy = generation?.budgetPolicy;
+  let note;
+  if (hard && policy?.enforced) {
+    const target = formatYuan(policy.budgetYuan);
+    const floor = formatYuan(policy.floorYuan);
+    note = policy.floorGapYuan > 0
+      ? `<b>严格预算已启用：</b>只保留合计不超过 ${target} 的候选。按公开保护规则，可撤项穷尽后的最低目录价约为 ${floor}，仍高于目标 ${formatYuan(policy.floorGapYuan)}；不会把超支配置包装成可行推荐。`
+      : `<b>严格预算已启用：</b>只保留合计不超过 ${target} 的候选；按公开保护规则最低可至 ${floor}。优先保护核心家具、照明、门锁与安防设备，不代表全局最优或施工预算。`;
+  } else if (hard) {
+    note = '<b>严格预算当前不启用：</b>尚未设置目标预算，保留可比较候选；预算已花金额仅作参考。设置目标预算后超支候选才会被排除。';
+  } else {
+    note = '<b>仅提示模式：</b>所有候选都会保留并标注“超预算”；如需让预算真实约束推荐，请切换到“严格预算”。';
+  }
+  return `<div class="cand-policy" role="group" aria-label="预算策略">
+      <span class="cand-policy-title">预算策略</span>
+      <div class="cand-policy-switch">
+        <button type="button" data-budget-mode="hard" aria-pressed="${hard}" class="${hard ? 'active' : ''}">严格预算</button>
+        <button type="button" data-budget-mode="soft" aria-pressed="${!hard}" class="${!hard ? 'active' : ''}">仅提示超支</button>
+      </div>
+    </div>
+    <p class="cand-policy-note" data-mode="${hard ? 'hard' : 'soft'}" data-testid="budget-policy-note">${note}</p>`;
+}
+
+function renderExcluded(generation) {
+  const excluded = generation?.excluded || [];
+  if (!excluded.length) return '';
+  const rows = excluded.map(entry => {
+    if (typeof entry === 'string') return `<li>${escapeHTML(entry)}</li>`;
+    const name = PROFILE_LABELS[entry.profile] || entry.profile || '候选';
+    return `<li><b>${escapeHTML(name)}：</b>${escapeHTML(entry.reason || '未满足当前生成条件。')}</li>`;
+  }).join('');
+  return `<details class="cand-excluded"${generation.ok ? '' : ' open'}><summary>未列入当前推荐的 ${excluded.length} 项及原因</summary><ul>${rows}</ul></details>`;
+}
+
 export function renderCandidates(generation) {
+  const policy = renderBudgetPolicy(generation);
+  const excluded = renderExcluded(generation);
   if (!generation || !generation.ok) {
     const status = generation?.status || 'unknown';
-    return `<div class="cand-notice" data-status="${escapeHTML(status)}"><b>暂未生成候选</b><p>${escapeHTML(generation?.reason || '生成器没有返回可用结果。')}</p></div>
+    return `${policy}<div class="cand-notice" data-status="${escapeHTML(status)}"><b>暂未生成候选</b><p>${escapeHTML(generation?.reason || '生成器没有返回可用结果。')}</p></div>
+      ${excluded}
       <p class="advisor-source">不会联网、不会调用大模型，也不会用随机重排掩盖硬冲突。</p>`;
   }
   const cards = generation.candidates.map(candidate => {
@@ -121,10 +162,10 @@ export function renderCandidates(generation) {
       <div class="cand-foot"><span class="cand-base-delta">相对原案 ${candidate.scoreDeltaFromBase > 0 ? '+' : ''}${Number(candidate.scoreDeltaFromBase).toFixed(2)} 分</span>${button}</div>
     </article>`;
   }).join('');
-  const dedup = generation.excluded?.length ? `<p class="advisor-source">已去重 ${generation.excluded.length} 个无改动画像。</p>` : '';
-  return `<div class="cand-toolbar"><span>生成器 v${escapeHTML(generation.generatorVersion)} · 种子 <code>${escapeHTML(generation.seed)}</code></span></div>
-    <p class="cand-intro">只做确定性的设备点增补或非核心软装/可选设备撤下；不移动原家具、不生成新房间。四位候选的取舍来自公开评分卡。</p>
+  const mode = generation.budgetMode === 'hard' ? '严格预算' : '仅提示超支';
+  return `${policy}<div class="cand-toolbar"><span>生成器 v${escapeHTML(generation.generatorVersion)} · ${mode} · 种子 <code>${escapeHTML(generation.seed)}</code></span></div>
+    <p class="cand-intro">只做确定性的设备点增补或非核心软装/可选设备撤下；不移动原家具、不生成新房间。排名来自公开评分卡，实际约束与取舍以当前预算策略为准。</p>
     <div class="cand-list">${cards}</div>
-    ${dedup}
+    ${excluded}
     <p class="advisor-source">相同文档 + 相同种子 ⇒ 相同候选与顺序。目录价为演示估价，新增点位不是施工图。</p>`;
 }

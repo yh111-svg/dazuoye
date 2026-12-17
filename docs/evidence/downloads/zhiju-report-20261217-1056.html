@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Zhiju Design 1.0.0">
+<title>阶段四验收 / 远山居 · 设计方案报告</title>
+<style>
+  :root { color-scheme: light; --ink:#16243a; --muted:#5b6b80; --line:#dbe3ed; --soft:#f4f7fb; --brand:#1d4ed8; --good:#0f766e; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing: border-box; }
+  html { background:#edf1f7; }
+  body { margin:0; color:var(--ink); background:#edf1f7; font:14px/1.7 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif; }
+  main { width:min(1080px, calc(100% - 32px)); margin:24px auto 48px; }
+  header.hero { background:linear-gradient(125deg,#142d58,#1d4ed8); color:#fff; padding:34px 38px; border-radius:18px 18px 0 0; }
+  header.hero h1 { margin:0 0 6px; font-size:28px; letter-spacing:.3px; }
+  header.hero p { margin:4px 0; color:#d9e6ff; }
+  .sheet { background:#fff; border:1px solid var(--line); border-top:0; border-radius:0 0 18px 18px; padding:30px 38px 38px; }
+  h2 { margin:30px 0 12px; padding-bottom:7px; border-bottom:2px solid #e6edf7; font-size:19px; color:#153467; }
+  h2:first-child { margin-top:0; }
+  h3 { font-size:15px; margin:16px 0 6px; }
+  p { margin:7px 0; }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:14px 0 4px; }
+  .card { border:1px solid var(--line); background:var(--soft); padding:13px 15px; border-radius:12px; }
+  .card .label { color:var(--muted); font-size:12px; }
+  .card .value { font-size:23px; font-weight:750; line-height:1.45; color:#123266; font-variant-numeric:tabular-nums; }
+  .card .hint { font-size:11px; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; margin:10px 0 16px; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:8px 9px; text-align:left; vertical-align:top; }
+  th { background:#eef3fa; color:#243f68; font-weight:650; }
+  td.num, th.num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  tfoot td { font-weight:700; background:#f5f8fc; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:999px; font-size:11px; font-weight:700; vertical-align:1px; white-space:nowrap; border:1px solid transparent; }
+  .badge.ready { background:#def7ee; color:#0b654f; border-color:#a6e2cf; }
+  .badge.partial { background:#fff1d6; color:#8a4b06; border-color:#f1d298; }
+  .badge.not-ready { background:#fee7e7; color:#9b1c1c; border-color:#f4b9b9; }
+  .badge.error { background:#fee7e7; color:#9b1c1c; border-color:#f4b9b9; }
+  .badge.warning { background:#fff1d6; color:#8a4b06; border-color:#f1d298; }
+  .notice { border:1px solid #cbdaf0; background:#f0f6ff; border-left:4px solid #2e62c9; border-radius:8px; padding:11px 14px; margin:10px 0; }
+  .notice.warn { border-color:#f1d298; background:#fff9ed; border-left-color:#d38a19; }
+  .scenario { border:1px solid var(--line); border-radius:11px; padding:12px 15px; margin:10px 0; break-inside:avoid; }
+  .scenario h4 { margin:0 0 4px; font-size:14px; }
+  .scenario .meta { color:var(--muted); font-size:12px; margin:3px 0 6px; }
+  .scenario ul { margin:4px 0 7px 20px; padding:0; }
+  .scenario li { margin:2px 0; }
+  .issue { border-left:3px solid #e2a540; padding:5px 11px; margin:8px 0; background:#fffaf1; border-radius:0 7px 7px 0; }
+  .issue.error { border-left-color:#c83131; background:#fff3f3; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px 26px; }
+  .kv { display:flex; gap:10px; border-bottom:1px dashed #e1e8f0; padding:5px 0; }
+  .kv b { min-width:92px; color:#45566e; font-weight:600; }
+  footer { margin-top:24px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
+  @media (max-width:720px) { main { width:100%; margin:0; } header.hero { border-radius:0; padding:24px 20px; } .sheet { border-radius:0; padding:22px 18px 28px; border-left:0; border-right:0; } .cards { grid-template-columns:1fr 1fr; } .grid2 { grid-template-columns:1fr; } table { display:block; overflow-x:auto; } }
+  @media print { html, body { background:#fff; } main { width:auto; margin:0; } header.hero { border-radius:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; } .sheet { border:0; border-radius:0; padding:22px 0 0; } h2 { break-after:avoid; } .scenario, .issue { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <h1>阶段四验收 / 远山居</h1>
+  <p>智居设计 · 智能家居设计方案报告（离线快照）</p>
+  <p class="small">生成时间：2026-12-17 02:56:29 UTC · 报告版本 1.0.0 · 数据版本 schema v2</p>
+</header>
+<div class="sheet">
+  <section aria-label="方案摘要">
+    <h2>一、方案目标与摘要</h2>
+    <div class="cards">
+      <div class="card"><div class="label">当前方案总价</div><div class="value">¥86,844</div><div class="hint">31 件家具 + 26 个设备</div></div>
+      <div class="card"><div class="label">目标预算</div><div class="value">未设置</div><div class="hint">未设置目标预算</div></div>
+      <div class="card"><div class="label">优化偏好</div><div class="value">均衡</div><div class="hint">加权评分 85.9 / 100 </div></div>
+      <div class="card"><div class="label">方案可行性</div><div class="value">通过</div><div class="hint">0 个硬错误 · 1 条建议</div></div>
+    </div>
+    <div class="notice"><b>范围声明：</b>本报告只读当前已采纳方案的一个快照，不包含未采纳候选、旧版本或撤销历史；所有文字、数字均在本机由当前文档现场计算，不请求网络。</div>
+    <div class="grid2">
+      <div class="kv"><b>方案名称</b><span>阶段四验收 / 远山居</span></div>
+      <div class="kv"><b>房间 / 家具 / 设备</b><span>7 / 31 / 26</span></div>
+      <div class="kv"><b>计价口径</b><span>固定目录展示价，沿用文档保存价；非实时报价</span></div>
+      <div class="kv"><b>场景静态匹配</b><span>就绪 11 · 部分 1 · 未就绪 0</span></div>
+    </div>
+  </section>
+
+  <section aria-label="透明评分">
+    <h2>二、透明评分卡</h2>
+    <p>总分 = Σ（已评估维度的维度分 × 归一化权重），四舍五入显示；未设置的预算维度不评估、不参与归一化。评分是可解释的启发式设计辅助，不是用户满意度或商业收益预测。</p>
+    <table><thead><tr><th>维度</th><th>本报告采用的计量口径</th><th class="num">维度分</th><th class="num">归一权重</th><th class="num">贡献</th></tr></thead><tbody><tr><td>预算适配</td><td>未设置目标预算，不参与归一化</td><td class="num">—</td><td class="num">0%</td><td class="num">—</td></tr><tr><td>舒适覆盖</td><td>核心家具、照明、空调、窗帘、中控覆盖率</td><td class="num">100.0</td><td class="num">40.0%</td><td class="num">40.00</td></tr><tr><td>安全覆盖</td><td>五项防护点位覆盖率；启发式，不是安全认证</td><td class="num">80.0</td><td class="num">33.3%</td><td class="num">26.67</td></tr><tr><td>空间净空</td><td>主要活动房间非家具外包盒占地余量；非真实通道宽度</td><td class="num">72.2</td><td class="num">26.7%</td><td class="num">19.24</td></tr></tbody></table>
+  </section>
+
+  <section aria-label="规则诊断">
+    <h2>三、规则诊断与修改建议</h2>
+    <p>规则版本 1.0.0：0 个硬错误、1 条建议。规则只检查当前列表可计算的几何与配置覆盖；不验证真实施工、电气或产品认证。</p>
+    <div class="issue "><span class="badge warning">建议</span> <b>厨房未配置水浸传感器</b> <span class="muted small">S-SAFE-02 · 安全覆盖</span><div>「厨房」未配置水浸传感器点位。</div><div class="small muted">处理建议：建议补充水浸传感器，重点核查水槽、龙头及用水设备附近的实际风险。</div></div>
+  </section>
+
+  <section aria-label="场景就绪度">
+    <h2>四、智能场景就绪度（静态匹配）</h2>
+    <div class="notice warn">场景就绪度只按当前已采纳方案中的设备类型与几何归属做静态匹配；不连接真实设备、不执行控制，也不代表兼容任何品牌或协议。触发条件、参数与联动均为设计假设，需真实部署验证。</div>
+    <h3>全屋级场景</h3><article class="scenario"><h4>回家迎宾 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 3/3 类已有 · 依据设备实例 15 个</div><div><b>当前设备清单可支撑的动作建议：</b><ul><li>门锁开锁并自动撤防（假设存在已授权的联动） <span class="muted small">— 依据：智能门锁</span></li><li>玄关与客厅主灯亮起（约 3000K 暖白为设计目标） <span class="muted small">— 依据：智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯</span></li><li>开启制冷至 26℃ <span class="muted small">— 依据：智能空调、智能空调、智能空调</span></li><li>缓缓打开窗帘 <span class="muted small">— 依据：窗帘电机、窗帘电机、窗帘电机</span></li><li>播报“欢迎回家，室内 24℃”（24℃ 为文案示例，非实时测温） <span class="muted small">— 依据：智能音箱</span></li></ul></div><p class="small"><b>触发假设：</b>假设门锁识别到合法入户事件（本系统不读取门锁或人脸数据）</p><p class="small muted"><b>联动边界：</b>开锁、调光、空调温控等均为演示动作建议；不代表真实联动。</p></article><article class="scenario"><h4>离家布防 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 5/5 类已有 · 依据设备实例 16 个</div><div><b>当前设备清单可支撑的动作建议：</b><ul><li>门锁自动上锁（假设支持远程/自动上锁） <span class="muted small">— 依据：智能门锁</span></li><li>由中控推送布防状态并协调动作 <span class="muted small">— 依据：智能中控屏</span></li><li>关闭全屋灯光 <span class="muted small">— 依据：智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯、智能吸顶灯</span></li><li>关闭空调 <span class="muted small">— 依据：智能空调、智能空调、智能空调</span></li><li>非必要插座自动断电（需逐项确认负载） <span class="muted small">— 依据：智能插座、智能插座</span></li><li>开始全屋清扫（需确认无缠绕风险） <span class="muted small">— 依据：扫地机器人</span></li><li>开启布防录像（需注意隐私与授权） <span class="muted small">— 依据：智能摄像头</span></li></ul></div><p class="small"><b>触发假设：</b>用户一键启动“离家”，或最后一人离开约 5 分钟（后者仅作联动假设）</p><p class="small muted"><b>联动边界：</b>假设存在可关闭的灯具、空调、插座与可记录的摄像头；不保证隐私合规或真实安防效果。</p></article><article class="scenario"><h4>全屋安防 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 4/4 类已有 · 依据设备实例 7 个</div><div><b>当前设备清单可支撑的动作建议：</b><ul><li>有人移动时推送告警，并抓拍/录像（需真实设备与存储支持） <span class="muted small">— 依据：智能摄像头</span></li><li>检测到移动后推送告警 <span class="muted small">— 依据：人体存在传感器、人体存在传感器</span></li><li>烟雾异常联动声光报警 <span class="muted small">— 依据：烟雾报警器</span></li><li>漏水异常时推送并提示关闭阀门 <span class="muted small">— 依据：水浸传感器</span></li><li>在面板上弹出告警画面 <span class="muted small">— 依据：智能中控屏</span></li><li>离家布防时联动上锁 <span class="muted small">— 依据：智能门锁</span></li></ul></div><p class="small"><b>触发假设：</b>用户出门布防或夜间自动开启（自动条件仅作假设）</p><p class="small muted"><b>联动边界：</b>仅按设备清单给出演示告警策略；不是安防认证，也不代表已实现真实推送、录像或阀控。</p></article><h3>客厅</h3><article class="scenario"><h4>观影模式 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 2/2 类已有 · 依据设备实例 4 个</div><div><b>当前设备清单可支撑的动作建议：</b><ul><li>将客厅灯光调暗至约 15% 的演示亮度目标 <span class="muted small">— 依据：智能吸顶灯</span></li><li>合上客厅窗帘，进入遮光状态 <span class="muted small">— 依据：窗帘电机</span></li><li>切换至环绕音效（仅在假设支持多声道时） <span class="muted small">— 依据：智能音箱</span></li><li>空调转为静音运行 <span class="muted small">— 依据：智能空调</span></li></ul></div><p class="small"><b>触发假设：</b>用户主动选择“观影模式”（不自动识别正在观影）</p><p class="small muted"><b>联动边界：</b>假设调光、窗帘和音响支持所描述的动作；具体功率、亮度和协议未校核。</p></article><h3>餐厅</h3><article class="scenario"><h4>用餐照明 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 1/1 类就绪 · 可选设备 0/1 类已有 · 依据设备实例 1 个</div><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：餐厅音箱</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>点亮餐厅灯具并按就餐场景设定亮度 <span class="muted small">— 依据：智能吸顶灯</span></li></ul></div><p class="small"><b>触发假设：</b>用户主动开启“用餐照明”</p><p class="small muted"><b>联动边界：</b>不推断用餐占用状态；只用灯具点位做就绪判断。</p></article><h3>主卧</h3><article class="scenario"><h4>睡眠模式 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 2/3 类已有 · 依据设备实例 4 个</div><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：卧室音箱</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>关闭卧室主灯并保留约 5% 的夜灯亮度（假设支持调光） <span class="muted small">— 依据：智能吸顶灯</span></li><li>关闭卧室窗帘 <span class="muted small">— 依据：窗帘电机</span></li><li>切换至 26℃ 静音睡眠模式 <span class="muted small">— 依据：智能空调</span></li><li>提供温湿度反馈，供后续联动假设使用 <span class="muted small">— 依据：温湿度传感器</span></li></ul></div><p class="small"><b>触发假设：</b>23:00 定时，或用户语音“晚安”（仅作触发假设，不校时也不识别语音）</p><p class="small muted"><b>联动边界：</b>假设灯具可调光、窗帘可电动关闭；不推导实际助眠效果。</p></article><article class="scenario"><h4>晨起模式 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 1/2 类已有 · 依据设备实例 3 个</div><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：卧室音箱</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>将卧室窗帘逐步打开至约 80% <span class="muted small">— 依据：窗帘电机</span></li><li>将卧室灯光渐亮至约 60% <span class="muted small">— 依据：智能吸顶灯</span></li><li>作为空调预热/预冷 24℃ 联动的反馈假设 <span class="muted small">— 依据：温湿度传感器</span></li></ul></div><p class="small"><b>触发假设：</b>工作日 07:00 定时（仅作触发假设，不读取日历）</p><p class="small muted"><b>联动边界：</b>假设灯光可渐变、窗帘可开合；不校核设备真实执行能力。</p></article><h3>次卧</h3><article class="scenario"><h4>睡眠模式 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 1/3 类已有 · 依据设备实例 3 个</div><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：卧室温湿度传感器、卧室音箱</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>关闭卧室主灯并保留约 5% 的夜灯亮度（假设支持调光） <span class="muted small">— 依据：智能吸顶灯</span></li><li>关闭卧室窗帘 <span class="muted small">— 依据：窗帘电机</span></li><li>切换至 26℃ 静音睡眠模式 <span class="muted small">— 依据：智能空调</span></li></ul></div><p class="small"><b>触发假设：</b>23:00 定时，或用户语音“晚安”（仅作触发假设，不校时也不识别语音）</p><p class="small muted"><b>联动边界：</b>假设灯具可调光、窗帘可电动关闭；不推导实际助眠效果。</p></article><article class="scenario"><h4>晨起模式 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 2/2 类就绪 · 可选设备 0/2 类已有 · 依据设备实例 2 个</div><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：卧室音箱、卧室温湿度传感器</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>将卧室窗帘逐步打开至约 80% <span class="muted small">— 依据：窗帘电机</span></li><li>将卧室灯光渐亮至约 60% <span class="muted small">— 依据：智能吸顶灯</span></li></ul></div><p class="small"><b>触发假设：</b>工作日 07:00 定时（仅作触发假设，不读取日历）</p><p class="small muted"><b>联动边界：</b>假设灯光可渐变、窗帘可开合；不校核设备真实执行能力。</p></article><h3>厨房</h3><article class="scenario"><h4>厨房安全守护 <span class="badge partial">部分就绪</span></h4><div class="meta">必需设备 1/2 类就绪 · 可选设备 0/1 类已有 · 依据设备实例 1 个</div><p><span class="badge not-ready">缺必需</span> 缺少必需设备：厨房漏水传感器</p><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：智能中控/网关</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>烟雾异常时触发声光报警建议 <span class="muted small">— 依据：烟雾报警器</span></li></ul></div><p class="small"><b>触发假设：</b>由厨房内烟雾或漏水传感器触发（仅作报警联动假设）</p><p class="small muted"><b>联动边界：</b>不校核传感器认证、探测范围与可靠性；关闭阀门假设有配套执行器。</p></article><h3>卫生间</h3><article class="scenario"><h4>卫浴漏水守护 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 1/1 类就绪 · 可选设备 1/2 类已有 · 依据设备实例 2 个</div><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：智能中控/网关</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>检测到漏水时推送告警并建议关闭进水 <span class="muted small">— 依据：水浸传感器</span></li><li>提供有人/无人状态用于联动假设 <span class="muted small">— 依据：人体存在传感器</span></li></ul></div><p class="small"><b>触发假设：</b>卫生间内漏水传感器触发（仅作报警联动假设）</p><p class="small muted"><b>联动边界：</b>不将卫生间外的漏水点位计入本房间；不保证真实关阀。</p></article><h3>书房</h3><article class="scenario"><h4>书房专注 <span class="badge ready">就绪</span></h4><div class="meta">必需设备 1/1 类就绪 · 可选设备 0/2 类已有 · 依据设备实例 1 个</div><p class="muted"><span class="badge partial">可选缺项</span> 缺少可选设备：书房窗帘电机、书房音箱</p><div><b>当前设备清单可支撑的动作建议：</b><ul><li>点亮书房灯具至阅读/工作亮度 <span class="muted small">— 依据：智能吸顶灯</span></li></ul></div><p class="small"><b>触发假设：</b>用户主动选择“书房专注”</p><p class="small muted"><b>联动边界：</b>不评价照度是否达标或护眼效果。</p></article>
+  </section>
+
+  <section aria-label="物料清单与预算">
+    <h2>五、统一计价清单（BOM）与预算</h2>
+    <p>本清单采用固定目录展示价（非实时报价、非采购承诺）。标准目录项按系统目录价计价；若导入文档为某对象保存了不同价格，则沿用文档价格以确保与界面及候选成本同源。</p>
+    <div class="cards">
+      <div class="card"><div class="label">家具小计</div><div class="value">¥64,000</div><div class="hint">31 件 · 7 个分区</div></div>
+      <div class="card"><div class="label">设备小计</div><div class="value">¥22,844</div><div class="hint">26 个设备</div></div>
+      <div class="card"><div class="label">清单合计</div><div class="value">¥86,844</div><div class="hint">与界面总价同源，对账一致</div></div>
+      <div class="card"><div class="label">未分区金额</div><div class="value">¥0</div><div class="hint">0 个对象未唯一分区</div></div>
+    </div>
+    <h3>分区小计</h3>
+    <table><thead><tr><th>区域</th><th class="num">家具件数</th><th class="num">家具小计</th><th class="num">设备数量</th><th class="num">设备小计</th><th class="num">区域合计</th></tr></thead><tbody><tr><td>客厅</td><td class="num">6</td><td class="num">¥10,400</td><td class="num">9</td><td class="num">¥8,741</td><td class="num"><b>¥19,141</b></td></tr><tr><td>餐厅</td><td class="num">8</td><td class="num">¥7,200</td><td class="num">1</td><td class="num">¥199</td><td class="num"><b>¥7,399</b></td></tr><tr><td>主卧</td><td class="num">4</td><td class="num">¥10,200</td><td class="num">5</td><td class="num">¥5,145</td><td class="num"><b>¥15,345</b></td></tr><tr><td>次卧</td><td class="num">4</td><td class="num">¥10,200</td><td class="num">4</td><td class="num">¥7,696</td><td class="num"><b>¥17,896</b></td></tr><tr><td>厨房</td><td class="num">3</td><td class="num">¥15,700</td><td class="num">2</td><td class="num">¥328</td><td class="num"><b>¥16,028</b></td></tr><tr><td>卫生间</td><td class="num">2</td><td class="num">¥4,700</td><td class="num">3</td><td class="num">¥447</td><td class="num"><b>¥5,147</b></td></tr><tr><td>书房</td><td class="num">4</td><td class="num">¥5,600</td><td class="num">2</td><td class="num">¥288</td><td class="num"><b>¥5,888</b></td></tr></tbody></table>
+    <h3>分类明细</h3>
+    <table><thead><tr><th>#</th><th>区域</th><th>类别</th><th>名称</th><th>类型</th><th class="num">数量</th><th class="num">单价</th><th class="num">小计</th></tr></thead><tbody><tr><td>1</td><td>客厅</td><td>家具</td><td>单人沙发</td><td>armchair</td><td class="num">1</td><td class="num">¥1,800</td><td class="num">¥1,800</td></tr><tr><td>2</td><td>客厅</td><td>家具</td><td>茶几</td><td>coffee_table</td><td class="num">1</td><td class="num">¥900</td><td class="num">¥900</td></tr><tr><td>3</td><td>客厅</td><td>家具</td><td>绿植</td><td>plant</td><td class="num">1</td><td class="num">¥200</td><td class="num">¥200</td></tr><tr><td>4</td><td>客厅</td><td>家具</td><td>地毯</td><td>rug</td><td class="num">1</td><td class="num">¥800</td><td class="num">¥800</td></tr><tr><td>5</td><td>客厅</td><td>家具</td><td>三人沙发</td><td>sofa</td><td class="num">1</td><td class="num">¥4,500</td><td class="num">¥4,500</td></tr><tr><td>6</td><td>客厅</td><td>家具</td><td>电视柜</td><td>tv_stand</td><td class="num">1</td><td class="num">¥2,200</td><td class="num">¥2,200</td></tr><tr><td>7</td><td>客厅</td><td>设备</td><td>智能空调</td><td>ac</td><td class="num">1</td><td class="num">¥3,999</td><td class="num">¥3,999</td></tr><tr><td>8</td><td>客厅</td><td>设备</td><td>智能摄像头</td><td>camera</td><td class="num">1</td><td class="num">¥299</td><td class="num">¥299</td></tr><tr><td>9</td><td>客厅</td><td>设备</td><td>窗帘电机</td><td>curtain</td><td class="num">1</td><td class="num">¥699</td><td class="num">¥699</td></tr><tr><td>10</td><td>客厅</td><td>设备</td><td>智能中控屏</td><td>hub</td><td class="num">1</td><td class="num">¥1,299</td><td class="num">¥1,299</td></tr><tr><td>11</td><td>客厅</td><td>设备</td><td>智能吸顶灯</td><td>light</td><td class="num">1</td><td class="num">¥199</td><td class="num">¥199</td></tr><tr><td>12</td><td>客厅</td><td>设备</td><td>智能门锁</td><td>lock</td><td class="num">1</td><td class="num">¥1,599</td><td class="num">¥1,599</td></tr><tr><td>13</td><td>客厅</td><td>设备</td><td>智能插座</td><td>socket</td><td class="num">1</td><td class="num">¥89</td><td class="num">¥89</td></tr><tr><td>14</td><td>客厅</td><td>设备</td><td>智能音箱</td><td>speaker</td><td class="num">1</td><td class="num">¥399</td><td class="num">¥399</td></tr><tr><td>15</td><td>客厅</td><td>设备</td><td>智能面板</td><td>switch</td><td class="num">1</td><td class="num">¥159</td><td class="num">¥159</td></tr><tr><td>16</td><td>餐厅</td><td>家具</td><td>餐椅</td><td>dining_chair</td><td class="num">6</td><td class="num">¥400</td><td class="num">¥2,400</td></tr><tr><td>17</td><td>餐厅</td><td>家具</td><td>餐桌</td><td>dining_table</td><td class="num">1</td><td class="num">¥2,800</td><td class="num">¥2,800</td></tr><tr><td>18</td><td>餐厅</td><td>家具</td><td>餐边柜</td><td>sideboard</td><td class="num">1</td><td class="num">¥2,000</td><td class="num">¥2,000</td></tr><tr><td>19</td><td>餐厅</td><td>设备</td><td>智能吸顶灯</td><td>light</td><td class="num">1</td><td class="num">¥199</td><td class="num">¥199</td></tr><tr><td>20</td><td>主卧</td><td>家具</td><td>双人床</td><td>bed_double</td><td class="num">1</td><td class="num">¥5,200</td><td class="num">¥5,200</td></tr><tr><td>21</td><td>主卧</td><td>家具</td><td>床头柜</td><td>nightstand</td><td class="num">2</td><td class="num">¥600</td><td class="num">¥1,200</td></tr><tr><td>22</td><td>主卧</td><td>家具</td><td>衣柜</td><td>wardrobe</td><td class="num">1</td><td class="num">¥3,800</td><td class="num">¥3,800</td></tr><tr><td>23</td><td>主卧</td><td>设备</td><td>智能空调</td><td>ac</td><td class="num">1</td><td class="num">¥3,999</td><td class="num">¥3,999</td></tr><tr><td>24</td><td>主卧</td><td>设备</td><td>窗帘电机</td><td>curtain</td><td class="num">1</td><td class="num">¥699</td><td class="num">¥699</td></tr><tr><td>25</td><td>主卧</td><td>设备</td><td>智能吸顶灯</td><td>light</td><td class="num">1</td><td class="num">¥199</td><td class="num">¥199</td></tr><tr><td>26</td><td>主卧</td><td>设备</td><td>人体存在传感器</td><td>motion</td><td class="num">1</td><td class="num">¥149</td><td class="num">¥149</td></tr><tr><td>27</td><td>主卧</td><td>设备</td><td>温湿度传感器</td><td>thermostat</td><td class="num">1</td><td class="num">¥99</td><td class="num">¥99</td></tr><tr><td>28</td><td>次卧</td><td>家具</td><td>双人床</td><td>bed_double</td><td class="num">1</td><td class="num">¥5,200</td><td class="num">¥5,200</td></tr><tr><td>29</td><td>次卧</td><td>家具</td><td>床头柜</td><td>nightstand</td><td class="num">2</td><td class="num">¥600</td><td class="num">¥1,200</td></tr><tr><td>30</td><td>次卧</td><td>家具</td><td>衣柜</td><td>wardrobe</td><td class="num">1</td><td class="num">¥3,800</td><td class="num">¥3,800</td></tr><tr><td>31</td><td>次卧</td><td>设备</td><td>智能空调</td><td>ac</td><td class="num">1</td><td class="num">¥3,999</td><td class="num">¥3,999</td></tr><tr><td>32</td><td>次卧</td><td>设备</td><td>窗帘电机</td><td>curtain</td><td class="num">1</td><td class="num">¥699</td><td class="num">¥699</td></tr><tr><td>33</td><td>次卧</td><td>设备</td><td>智能吸顶灯</td><td>light</td><td class="num">1</td><td class="num">¥199</td><td class="num">¥199</td></tr><tr><td>34</td><td>次卧</td><td>设备</td><td>扫地机器人</td><td>vacuum</td><td class="num">1</td><td class="num">¥2,799</td><td class="num">¥2,799</td></tr><tr><td>35</td><td>厨房</td><td>家具</td><td>冰箱</td><td>fridge</td><td class="num">1</td><td class="num">¥5,500</td><td class="num">¥5,500</td></tr><tr><td>36</td><td>厨房</td><td>家具</td><td>厨房岛台</td><td>island</td><td class="num">1</td><td class="num">¥4,200</td><td class="num">¥4,200</td></tr><tr><td>37</td><td>厨房</td><td>家具</td><td>橱柜台面</td><td>kitchen_cabinet</td><td class="num">1</td><td class="num">¥6,000</td><td class="num">¥6,000</td></tr><tr><td>38</td><td>厨房</td><td>设备</td><td>智能吸顶灯</td><td>light</td><td class="num">1</td><td class="num">¥199</td><td class="num">¥199</td></tr><tr><td>39</td><td>厨房</td><td>设备</td><td>烟雾报警器</td><td>smoke</td><td class="num">1</td><td class="num">¥129</td><td class="num">¥129</td></tr><tr><td>40</td><td>卫生间</td><td>家具</td><td>马桶</td><td>toilet</td><td class="num">1</td><td class="num">¥1,500</td><td class="num">¥1,500</td></tr><tr><td>41</td><td>卫生间</td><td>家具</td><td>洗衣机</td><td>washer</td><td class="num">1</td><td class="num">¥3,200</td><td class="num">¥3,200</td></tr><tr><td>42</td><td>卫生间</td><td>设备</td><td>水浸传感器</td><td>leak</td><td class="num">1</td><td class="num">¥99</td><td class="num">¥99</td></tr><tr><td>43</td><td>卫生间</td><td>设备</td><td>智能吸顶灯</td><td>light</td><td class="num">1</td><td class="num">¥199</td><td class="num">¥199</td></tr><tr><td>44</td><td>卫生间</td><td>设备</td><td>人体存在传感器</td><td>motion</td><td class="num">1</td><td class="num">¥149</td><td class="num">¥149</td></tr><tr><td>45</td><td>书房</td><td>家具</td><td>洗手台</td><td>basin</td><td class="num">1</td><td class="num">¥1,800</td><td class="num">¥1,800</td></tr><tr><td>46</td><td>书房</td><td>家具</td><td>书架</td><td>bookshelf</td><td class="num">1</td><td class="num">¥1,400</td><td class="num">¥1,400</td></tr><tr><td>47</td><td>书房</td><td>家具</td><td>书桌</td><td>desk</td><td class="num">1</td><td class="num">¥1,500</td><td class="num">¥1,500</td></tr><tr><td>48</td><td>书房</td><td>家具</td><td>办公椅</td><td>office_chair</td><td class="num">1</td><td class="num">¥900</td><td class="num">¥900</td></tr><tr><td>49</td><td>书房</td><td>设备</td><td>智能吸顶灯</td><td>light</td><td class="num">1</td><td class="num">¥199</td><td class="num">¥199</td></tr><tr><td>50</td><td>书房</td><td>设备</td><td>智能插座</td><td>socket</td><td class="num">1</td><td class="num">¥89</td><td class="num">¥89</td></tr></tbody><tfoot><tr><td colspan="7">合计（50 行明细）</td><td class="num">¥86,844</td></tr></tfoot></table>
+  </section>
+
+  <section aria-label="假设与边界">
+    <h2>六、假设、边界与复算口径</h2>
+    <ul>
+      <li><b>数据范围：</b>只含当前已采纳文档；未采纳候选、其他方案或旧版本不会进入报告。</li>
+      <li><b>计价口径：</b>本清单采用固定目录展示价（非实时报价、非采购承诺）。标准目录项按系统目录价计价；若导入文档为某对象保存了不同价格，则沿用文档价格以确保与界面及候选成本同源。 报告总价、界面总价、候选成本与 BOM 合计使用同一文档金额。</li>
+      <li><b>规则与评分：</b>规则是 17 条公开的启发式检查；评分是基于面积、覆盖率的透明演示口径，不代表真实舒适度、节能率、转售价值或专业认证。</li>
+      <li><b>场景：</b>场景就绪度只按当前已采纳方案中的设备类型与几何归属做静态匹配；不连接真实设备、不执行控制，也不代表兼容任何品牌或协议。触发条件、参数与联动均为设计假设，需真实部署验证。</li>
+      <li><b>未覆盖内容：</b>未做真实无线信号探测、施工图/电路校核、产品兼容性测试、用户调研或商业收益测算；样例价格不是市场询价结果。</li>
+    </ul>
+  </section>
+  <footer>智居设计 · 报告 1.0.0 · 由当前浏览器本地生成，单文件可离线阅读。</footer>
+</div>
+</main>
+</body>
+</html>

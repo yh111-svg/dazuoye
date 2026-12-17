@@ -30,6 +30,7 @@
     <button class="btn active" id="btn-grid" title="网格吸附">⌗ 吸附</button>
     <button class="btn" id="btn-autolayout" title="按房间类型自动布置家具">✨ 智能布局</button>
     <button class="btn" id="btn-advisor" title="查看规则诊断、透明评分与优化候选">🧭 方案优化</button>
+    <button class="btn" id="btn-delivery" title="查看房间级场景就绪度、分区 BOM 与离线报告">🧾 就绪与交付</button>
     <div class="spacer"></div>
     <button class="btn" id="btn-demo" title="载入示例户型">🏡 示例户型</button>
     <button class="btn" id="btn-export" title="导出平面图 PNG">⬇ 导出图片</button>
@@ -114,6 +115,20 @@
       <h3>方案优化候选 <span class="cnt" id="candidate-count">…</span></h3>
       <div id="candidates"></div>
     </div>
+    <div class="sec advisor-sec delivery-sec" id="sec-readiness">
+      <h3>场景就绪度 <span class="cnt" id="readiness-count">…</span></h3>
+      <div id="readiness" aria-live="polite"></div>
+    </div>
+    <div class="sec delivery-sec" id="sec-delivery">
+      <h3>方案交付 <span class="cnt">离线可用</span></h3>
+      <div id="delivery-summary"></div>
+      <div class="delivery-actions" aria-label="导出当前已采纳方案">
+        <button class="btn" id="btn-bom-export" type="button" title="按房间分区导出中文可读的 BOM CSV">📊 导出 BOM CSV</button>
+        <button class="btn" id="btn-report-preview" type="button" title="预览当前已采纳方案的离线报告">👁 预览方案报告</button>
+        <button class="btn primary" id="btn-report-export" type="button" title="导出单个自包含 HTML 报告">⬇ 导出报告 HTML</button>
+      </div>
+      <div id="delivery-feedback" class="delivery-feedback" role="status" aria-live="polite"></div>
+    </div>
     <div class="sec" id="sec-props">
       <h3>属性</h3>
       <div id="props"></div>
@@ -121,10 +136,6 @@
     <div class="sec">
       <h3>户型统计</h3>
       <div id="stats"></div>
-    </div>
-    <div class="sec">
-      <h3>智能场景 <span class="cnt" id="scene-count">0</span></h3>
-      <div id="scenes"></div>
     </div>
     <div class="sec">
       <h3>智能建议</h3>
@@ -136,6 +147,15 @@
     </div>
   </aside>
 </main>
+
+<dialog id="report-preview" class="report-dialog" aria-labelledby="report-preview-title">
+  <div class="report-dialog-head">
+    <div><b id="report-preview-title">方案报告预览</b><small id="report-preview-meta">当前已采纳方案 · 离线单文件</small></div>
+    <button class="btn" id="btn-preview-close" type="button" aria-label="关闭报告预览">关闭</button>
+  </div>
+  <div id="preview-stale" class="report-dialog-stale" role="status" hidden>方案已更新。下方仍是上次生成的快照，请关闭后重新预览。</div>
+      <iframe id="report-frame" title="离线设计方案报告预览" sandbox="allow-same-origin"></iframe>
+</dialog>
 
 <noscript>智居设计需要启用 JavaScript 才能运行。</noscript>
 <script type="module" src="./src/app.mjs"></script>

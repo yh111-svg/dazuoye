@@ -1,6 +1,6 @@
 # 测试策略与阶段实测记录
 
-> 主责：黄篁（测试/部署支撑，P3），乔铭宇（P0 门禁）；各工作流作者负责自己的测试。2026-12-16 阶段 2、阶段 3 的实现与自测由受项目组指令的 AI 协作助手执行，待责任人复核；第 4 节保留阶段 1 的基线观察，第 7 节记录阶段 2 实际执行检查，第 8 节记录阶段 3 实际执行检查；S4–S6 尚未实现/验收。
+> 主责：黄篁（测试/部署支撑，P3），乔铭宇（P0 门禁）；各工作流作者负责自己的测试。2026-12-16 阶段 2、阶段 3，2026-12-17 阶段 4 的实现与自测由受项目组指令的 AI 协作助手执行，待责任人复核；第 4 节保留阶段 1 的基线观察，第 7–9 节分别记录阶段 2–4 实际执行检查。S4 仍是 AI 自测待复核与试讲；S5–S6 尚未完成。
 
 ## 1. 测试要回答的问题
 
@@ -97,7 +97,7 @@
 | S1 | 原样基线 hash、远端 tag/Pages 200/截图、文档/任务结构校验 | STG-01（已做） |
 | S2 | 目录/几何/schema/迁移/存储单测；旧主路径浏览器回归；名称/保存回读；窄屏 | STG-02（已执行，待复核） |
 | S3 | 每规则正反边界、评分/预算/确定性/≥3候选差异；问题高亮、对比/采纳/撤销 E2E | STG-03（已执行，待复核） |
-| S4 | 场景状态与缺项、金额对账、CSV/报告断网、仅已采纳文档、整链演示 | STG-04 |
+| S4 | 场景状态与缺项、金额对账、CSV/报告断网、仅已采纳文档、整链演示 | STG-04（AI已执行自测，人工演示待完成） |
 | S5 | 最终回归与性能/对比指标、坏档不覆盖、构建/在线/回滚；已知缺陷清楚 | STG-05、发布说明 |
 | S6 | 黄篁主讲证据、全组演练、个人报告/贡献核对 | STG-06/答辩复盘 |
 
@@ -120,3 +120,13 @@
 - **L4 算法实验（候选质量/取舍，不是性能压测）**：`node tools/stage3-experiment.mjs` 真实调用生成器输出四偏好/多预算组合，原始表保存在 [stage3-experiment.txt](evidence/logs/stage3-experiment.txt)，解读/复算/反例在 [algorithms.md](evidence/algorithms.md)。已实测：默认均衡舒适首选85.91略高于安全85.81；安全优先安全首选88.51；安全优先+50k budget撤14件仅降到¥64,017仍超支，没有强制预算内解；预算优先未设目标预算退出预算维并有提示。
 - **L0 仓库门禁**：`node tools/validate-repo.mjs` 最终结果见 STG-03/提交附记；不代替单测/浏览器/人工评审。
 - **尚未完成/未宣称**：四名成员会签及独立评审；真实手机触屏/全键盘/屏幕阅读器、Firefox/Safari、公网并发/压力；异步候选取消/超时状态（当前为同步计算）；S4 场景就绪度/BOM/报告、S5 最终指标/发布标签、S6 课堂演讲。预算可能全候选超支、预算优先未设目标预算时其他维度领先、空间为 AABB 面积代理等已知边界保留在 STG-03/算法实验，不用“智能”掩盖。
+
+## 9. 阶段 4 已执行记录（2026-12-17，AI 执行，待复核）
+
+环境同前：Windows 11 / Node v24.16.0 / Microsoft Edge 138.0.3351.95，本机静态 HTTP 与临时 CDP Edge。详细交付、设计、边界、真实下载物与逐图观察见 [STG-04](evidence/STG-04.md)、[阶段 4 交接](handoffs/2026-12-17-stage-04.md)、[设计说明](design/04-scenarios-budget-delivery.md)、[真实性评审草稿](design/04-truth-boundaries-review.md)。
+
+- **L1/L2 核心单测**：`node --test tests/core.test.mjs tests/stage3.test.mjs tests/generate-hard-budget.test.mjs tests/platform/bom.test.mjs tests/platform/report.test.mjs tests/scenarios/readiness.test.mjs --test-reporter=spec` → **58 tests / 58 pass / 0 fail / 0 skip**（旧30 + 新28；新增 hard预算10、BOM7、report6、readiness5），约0.68秒。日志 [stage4-node-tests.txt](evidence/logs/stage4-node-tests.txt)。覆盖软/硬策略、无可行解不推荐、¥50,418/¥50,417 差一元边界、保护规则、确定性与金额账实；场景归属/去重/状态；BOM 同源/未分区/CSV转义；离线报告快照/转义/无脚本外链。
+- **L3 阶段 4真实浏览器验收**：`node tests/browser/stage4-acceptance.mjs` → **9 步全通、exit 0、无运行时/控制台/资源错误**，禁用缓存后命中 v0.4.0/生成器1.1.0；12 张最终 `stage4-*.png` 覆盖 hard ¥50,000 无解、soft 超支明示、hard ¥52,000 可行、采纳同步与撤销、报告预览/下载同源、真实 BOM CSV 下载对账、旧预览过期提示、导出失败可恢复、390×844 交付/全屏报告。日志 [stage4-browser-acceptance.txt](evidence/logs/stage4-browser-acceptance.txt)。交付真实下载物位于 `docs/evidence/downloads/`。发现并修复隐藏再开 iframe 为空白的集成缺陷，最终人工确认截图真实显示报告。
+- **旧流程回归**：阶段2 **14步全通**、阶段3 **7步全通**。stage3测试按真实新变化更新期望版本为0.4.0并显式选择仅提示超支后再检查旧排序，非放宽断言。日志 `stage4-regression-stage2-browser.txt`、`stage4-regression-stage3-browser.txt`；旧截图由当前版本重新捕获。
+- **L4 可复算实验**：`node tools/stage4-experiment.mjs` 原始输出 [stage4-experiment.txt](evidence/logs/stage4-experiment.txt)。实测¥50,000 hard 0候选/最低¥50,418；¥52,000 hard唯一预算内精简¥51,618；soft全候选标超支并仍按偏好评分；采纳舒适升级原案/后：场景10/1/1→11/1/0、BOM 47行¥78,647→50行¥86,844、核心总价一致；报告固定时间样例无script/外链。
+- **仍未完成/未宣称**：成员本人复核、独立评审、真实全组演示与黄篁第一次试讲；S5 最终全链路/线上复核/发布标签、S6课堂答辩；不接真实设备/生态、不保证安装/协议/认证/安防效果，定价非实时采购，hard是保护性启发式非全局最优证明。不能把AI自测当人工签认。

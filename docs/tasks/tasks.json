@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "智居设计 Smart Home Studio",
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "statusValues": ["todo", "in_progress", "review", "done", "blocked"],
   "notes": [
     "本文件是任务状态唯一真相；README/角色文档为提案概览。",
@@ -19,7 +19,7 @@
     {"id": "S1", "name": "项目启动、分工与基线发布", "status": "done", "window": "2026-12-16", "exit": "真实仓库、原样tag、可访问Pages、规格/架构/任务/协同与证据"},
     {"id": "S2", "name": "模块化与可靠性底座", "status": "review", "window": "2026-12-17—2026-12-22", "exit": "原生ES模块可运行、v1→v2迁移、防覆盖/可撤销、保存修复、基础测试"},
     {"id": "S3", "name": "规则驱动的设计智能", "status": "review", "window": "2026-12-16实现并自测（原计划2026-12-23—2026-12-29）", "exit": "规则库、硬软校验、透明评分、至少3个有区别候选、对比采纳与解释"},
-    {"id": "S4", "name": "场景可执行性与交付闭环", "status": "pending", "window": "2026-12-30—2027-01-05", "exit": "房间级场景就绪度、预算约束一致、BOM CSV、离线报告"},
+    {"id": "S4", "name": "场景可执行性与交付闭环", "status": "review", "window": "2026-12-17实现并自测（原计划2026-12-30—2027-01-05）；人工复核/试讲待完成", "exit": "房间级场景就绪度、预算约束一致、BOM CSV、离线报告"},
     {"id": "S5", "name": "全链路验证与正式上线", "status": "pending", "window": "2027-01-06—2027-01-09", "exit": "端到端回归与缺陷修复、指标对比、发布/回滚/Pages复核"},
     {"id": "S6", "name": "结题材料与答辩演练", "status": "pending", "window": "2027-01-06—答辩日", "exit": "个人报告、演示与问答、PPT/讲稿、黄篁主讲记录"}
   ],
@@ -151,46 +151,46 @@
       "acceptance": "用户修改priority/budget可观察候选变化；至少3个候选可比较；采纳/撤销/问题定位全通；没有将原型缺陷隐藏。", "evidence": ["docs/evidence/STG-03.md"]
     },
     {
-      "id": "S4-P3-01", "stage": "S4", "title": "实现房间级智能场景就绪度模块", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
-      "reviewer": "甘晨阳（P4设备类型/规则复核）", "status": "todo", "priority": "P0", "due": "2026-12-31",
+      "id": "S4-P3-01", "stage": "S4", "title": "实现房间级智能场景就绪度模块", "role": "P3", "owner": "黄篁", "executor": "受项目组指令的AI协作助手（阶段4实现并自测）；黄篁本人复核待完成",
+      "reviewer": "甘晨阳（P4设备类型/规则复核）", "status": "review", "priority": "P0", "due": "2026-12-31",
       "dependsOn": ["S3-P3-01"], "deliverables": ["src/scenarios/readiness.mjs、场景定义", "tests/scenarios/**"],
-      "acceptance": "按真实设备实例/所在房间给出ready/partial/not-ready、缺项与可做动作；同一设备跨房间不误判；触发假设显式；不声称真实控制。", "evidence": []
+      "acceptance": "按真实设备实例/所在房间给出ready/partial/not-ready、缺项与可做动作；同一设备跨房间不误判；触发假设显式；不声称真实控制。", "evidence": ["docs/evidence/STG-04.md"]
     },
     {
-      "id": "S4-P3-02", "stage": "S4", "title": "实现统一计价的预算汇总与分区域BOM CSV", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
-      "reviewer": "何祉瑞（P4导出内容/入口复核）", "status": "todo", "priority": "P0", "due": "2027-01-01",
+      "id": "S4-P3-02", "stage": "S4", "title": "实现统一计价的预算汇总与分区域BOM CSV", "role": "P3", "owner": "黄篁", "executor": "受项目组指令的AI协作助手（阶段4实现并自测）；黄篁本人复核待完成",
+      "reviewer": "何祉瑞（P4导出内容/入口复核）", "status": "review", "priority": "P0", "due": "2027-01-01",
       "dependsOn": ["S3-P0-02"], "deliverables": ["src/platform/bom.mjs", "BOM CSV下载", "tests/platform/bom.test.mjs"],
-      "acceptance": "含中文Excel可读BOM；家具/设备各行列合计=界面=候选cost；未分区如实；固定目录价声明；无需网络。", "evidence": []
+      "acceptance": "含中文Excel可读BOM；家具/设备各行列合计=界面=候选cost；未分区如实；固定目录价声明；无需网络。", "evidence": ["docs/evidence/STG-04.md"]
     },
     {
-      "id": "S4-P3-03", "stage": "S4", "title": "实现离线单文件设计方案报告", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
-      "reviewer": "何祉瑞（P4可读性与导出复核）；乔铭宇（范围/声明）", "status": "todo", "priority": "P0", "due": "2027-01-02",
+      "id": "S4-P3-03", "stage": "S4", "title": "实现离线单文件设计方案报告", "role": "P3", "owner": "黄篁", "executor": "受项目组指令的AI协作助手（阶段4实现并自测）；黄篁本人复核待完成",
+      "reviewer": "何祉瑞（P4可读性与导出复核）；乔铭宇（范围/声明）", "status": "review", "priority": "P0", "due": "2027-01-02",
       "dependsOn": ["S4-P3-01", "S4-P3-02"], "deliverables": ["src/platform/report.mjs", "报告样例与tests/platform/report.test.mjs"],
-      "acceptance": "只含当前已采纳文档；含目标/预算/评分/问题/场景/清单与总价/假设边界；HTML转义；断网打开无外链。", "evidence": []
+      "acceptance": "只含当前已采纳文档；含目标/预算/评分/问题/场景/清单与总价/假设边界；HTML转义；断网打开无外链。", "evidence": ["docs/evidence/STG-04.md"]
     },
     {
-      "id": "S4-P1-01", "stage": "S4", "title": "使预算/priority真实约束候选并解释取舍", "role": "P1", "owner": "甘晨阳", "executor": "待本人执行",
-      "reviewer": "黄篁（P4统一计价/预算复核）", "status": "todo", "priority": "P0", "due": "2027-01-01",
+      "id": "S4-P1-01", "stage": "S4", "title": "使预算/priority真实约束候选并解释取舍", "role": "P1", "owner": "甘晨阳", "executor": "受项目组指令的AI协作助手（阶段4实现并自测）；甘晨阳本人复核待完成",
+      "reviewer": "黄篁（P4统一计价/预算复核）", "status": "review", "priority": "P0", "due": "2027-01-01",
       "dependsOn": ["S3-P1-03"], "deliverables": ["预算约束/超预算警告策略", "price与BOM一致的重算校验"],
-      "acceptance": "预算收紧时可行候选或配置合理变化；无可行解明确说明而非伪装；预算0/null/极大/超支场景测试；与BOM同源金额。", "evidence": []
+      "acceptance": "预算收紧时可行候选或配置合理变化；无可行解明确说明而非伪装；预算0/null/极大/超支场景测试；与BOM同源金额。", "evidence": ["docs/evidence/STG-04.md"]
     },
     {
-      "id": "S4-P2-01", "stage": "S4", "title": "接入场景就绪度面板与报告/BOM导出交互", "role": "P2", "owner": "何祉瑞", "executor": "待本人执行",
-      "reviewer": "黄篁（P4交互/报告完整性复核）", "status": "todo", "priority": "P0", "due": "2027-01-03",
+      "id": "S4-P2-01", "stage": "S4", "title": "接入场景就绪度面板与报告/BOM导出交互", "role": "P2", "owner": "何祉瑞", "executor": "受项目组指令的AI协作助手（阶段4实现并自测）；何祉瑞本人复核待完成",
+      "reviewer": "黄篁（P4交互/报告完整性复核）", "status": "review", "priority": "P0", "due": "2027-01-03",
       "dependsOn": ["S4-P3-01", "S4-P3-02", "S4-P3-03"], "deliverables": ["场景状态/缺项/动作UI", "导出BOM与报告入口和反馈", "重新生成后预览一致性证据"],
-      "acceptance": "显示实际就绪度而非清单宣传；编辑后可更新或标过期；导出失败有提示；下载都来自已采纳文档。", "evidence": []
+      "acceptance": "显示实际就绪度而非清单宣传；编辑后可更新或标过期；导出失败有提示；下载都来自已采纳文档。", "evidence": ["docs/evidence/STG-04.md"]
     },
     {
-      "id": "S4-P0-01", "stage": "S4", "title": "场景真实性与前后一致性评审", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
-      "reviewer": "甘晨阳（P4独立复核）", "status": "todo", "priority": "P1", "due": "2027-01-02",
+      "id": "S4-P0-01", "stage": "S4", "title": "场景真实性与前后一致性评审", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（起草边界清单与自查底稿）；乔铭宇负责人复核、甘晨阳独立复核待完成",
+      "reviewer": "甘晨阳（P4独立复核）", "status": "review", "priority": "P1", "due": "2027-01-02",
       "dependsOn": ["S4-P3-01"], "deliverables": ["场景假设/演示边界清单", "评审问题与关闭记录"],
-      "acceptance": "每条就绪结论有设备/位置依据；不把原型演示说成可接入米家/鸿蒙等真实生态。", "evidence": []
+      "acceptance": "每条就绪结论有设备/位置依据；不把原型演示说成可接入米家/鸿蒙等真实生态。", "evidence": ["docs/design/04-truth-boundaries-review.md", "docs/evidence/STG-04.md"]
     },
     {
-      "id": "S4-P0-02", "stage": "S4", "title": "阶段4闭环验收与第一次全组演示", "role": "P0", "owner": "乔铭宇", "executor": "待指派（本人或本人授权AI）",
-      "reviewer": "何祉瑞（P4独立复核）", "status": "todo", "priority": "P0", "due": "2027-01-05",
+      "id": "S4-P0-02", "stage": "S4", "title": "阶段4闭环验收与第一次全组演示", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（完成自动化闭环验收与证据）；真实全组演示、黄篁试讲及人工复核待完成",
+      "reviewer": "何祉瑞（P4独立复核）", "status": "in_progress", "priority": "P0", "due": "2027-01-05",
       "dependsOn": ["S4-P1-01", "S4-P2-01", "S4-P0-01"], "deliverables": ["STG-04证据", "端到端演示与缺陷余项"],
-      "acceptance": "输入→候选→采纳→审查→导出整条路径可用；报告可离线看；黄篁组织第一次试讲并产出改进项。", "evidence": []
+      "acceptance": "输入→候选→采纳→审查→导出整条路径可用；报告可离线看；黄篁组织第一次试讲并产出改进项。", "evidence": ["docs/evidence/STG-04.md", "docs/handoffs/2026-12-17-stage-04.md"]
     },
     {
       "id": "S5-P3-01", "stage": "S5", "title": "建立并执行浏览器端到端回归与部署健康检查", "role": "P3", "owner": "黄篁", "executor": "待本人执行",

@@ -101,7 +101,8 @@ let baseAdvisor;
 await step('首次启动：规则诊断 0 硬错误 4 建议，评分卡 79.14，四候选与只读观测一致', async () => {
   base = await doc();
   baseAdvisor = await advisor();
-  assert.equal(await evaluate('window.__zhiju.version'), '0.3.0');
+  // 阶段四发布后应用版本前移；此回归仍核验阶段三的诊断、评分与候选行为。
+  assert.equal(await evaluate('window.__zhiju.version'), '0.4.0');
   assert.deepEqual(baseAdvisor.counts, { error: 0, warning: 4, total: 4 });
   assert.equal(baseAdvisor.feasible, true);
   assert.equal(baseAdvisor.evaluation.score, 79.14);
@@ -206,7 +207,10 @@ await step('偏好/预算受控改变时，评分卡、候选排序与首选画�
   assert.equal(await evaluate('document.querySelector(".candidate.top").dataset.within'), 'true');
   assert.ok((await text('.candidate.top .budget-chip')).includes('预算内'));
 
+  // 阶段四起默认严格预算；本回归显式选择“仅提示超支”以继续核验阶段三的旧排序行为。
   await setField('plan-priority', 'budget');
+  await click('button[data-budget-mode="soft"]');
+  assert.equal((await advisor()).generation.budgetMode, 'soft');
   await setField('plan-budget', '50000');
   a = await advisor();
   assert.equal(a.evaluation.score, 38.6);
