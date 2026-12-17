@@ -1,0 +1,353 @@
+{
+  "version": "1.0.0-rc.1",
+  "initial": {
+    "version": "1.0.0-rc.1",
+    "title": "智居设计 · 智能家居设计系统",
+    "lang": "zh-CN",
+    "rooms": 7,
+    "items": 31,
+    "devices": 23,
+    "generator": "1.1.0",
+    "resourceCount": 21,
+    "scripts": [
+      "http://127.0.0.1:8766/src/app.mjs",
+      "http://127.0.0.1:8766/src/core/catalog.mjs",
+      "http://127.0.0.1:8766/src/core/geometry.mjs",
+      "http://127.0.0.1:8766/src/core/random.mjs",
+      "http://127.0.0.1:8766/src/core/schema.mjs",
+      "http://127.0.0.1:8766/src/core/storage.mjs",
+      "http://127.0.0.1:8766/src/core/layout.mjs",
+      "http://127.0.0.1:8766/src/core/validate.mjs",
+      "http://127.0.0.1:8766/src/core/score.mjs",
+      "http://127.0.0.1:8766/src/core/generate.mjs",
+      "http://127.0.0.1:8766/src/platform/bom.mjs",
+      "http://127.0.0.1:8766/src/scenarios/readiness.mjs",
+      "http://127.0.0.1:8766/src/platform/report.mjs",
+      "http://127.0.0.1:8766/src/ui/plan-form.mjs",
+      "http://127.0.0.1:8766/src/ui/advisor-view.mjs",
+      "http://127.0.0.1:8766/src/ui/delivery-view.mjs",
+      "http://127.0.0.1:8766/src/render/scene2d.mjs",
+      "http://127.0.0.1:8766/src/render/scene3d.mjs",
+      "http://127.0.0.1:8766/src/render/shapes2d.mjs",
+      "http://127.0.0.1:8766/src/core/rules.mjs"
+    ],
+    "external": [],
+    "pageOverflow": false
+  },
+  "semantics": {
+    "controls": 38,
+    "unnamed": [],
+    "images": [],
+    "landmarks": {
+      "main": 1,
+      "nav": 0,
+      "asides": 2
+    },
+    "dialogTag": "DIALOG",
+    "dialogLabelledby": "report-preview-title",
+    "dialogLabelledbyExists": true,
+    "frameTitle": "离线设计方案报告预览",
+    "frameSandbox": "allow-same-origin"
+  },
+  "focusStyle": {
+    "outline": "solid",
+    "width": "0px"
+  },
+  "dialogOpen": {
+    "open": true,
+    "activeInDialog": true,
+    "activeTag": "BUTTON",
+    "activeId": "btn-preview-close",
+    "frameWidth": 1178,
+    "frameHeight": 808,
+    "srcdocLength": 24592
+  },
+  "checks": [
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "docWidth": 1920,
+      "bodyWidth": 1920,
+      "overflows": [],
+      "keyTargets": [
+        {
+          "sel": "#btn-report-preview",
+          "w": 142,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-report-export",
+          "w": 289,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-bom-export",
+          "w": 142,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-save",
+          "w": 95,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#plan-name",
+          "w": 289,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "#plan-priority",
+          "w": 141,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "[data-tab=\"furniture\"]",
+          "w": 74,
+          "h": 30,
+          "visible": true
+        }
+      ],
+      "toolsWidth": 1429,
+      "toolsScrollWidth": 1429,
+      "tooSmall": [],
+      "targetCount": 31
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "docWidth": 1366,
+      "bodyWidth": 1366,
+      "overflows": [],
+      "keyTargets": [
+        {
+          "sel": "#btn-report-preview",
+          "w": 142,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-report-export",
+          "w": 289,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-bom-export",
+          "w": 142,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-save",
+          "w": 95,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#plan-name",
+          "w": 289,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "#plan-priority",
+          "w": 141,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "[data-tab=\"furniture\"]",
+          "w": 74,
+          "h": 30,
+          "visible": true
+        }
+      ],
+      "toolsWidth": 1342,
+      "toolsScrollWidth": 1342,
+      "tooSmall": [],
+      "targetCount": 31
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "docWidth": 1024,
+      "bodyWidth": 1024,
+      "overflows": [],
+      "keyTargets": [
+        {
+          "sel": "#btn-report-preview",
+          "w": 127,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-report-export",
+          "w": 259,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-bom-export",
+          "w": 127,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-save",
+          "w": 86,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#plan-name",
+          "w": 259,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "#plan-priority",
+          "w": 126,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "[data-tab=\"furniture\"]",
+          "w": 64,
+          "h": 30,
+          "visible": true
+        }
+      ],
+      "toolsWidth": 1000,
+      "toolsScrollWidth": 1000,
+      "tooSmall": [],
+      "targetCount": 31
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "overflows": [],
+      "keyTargets": [
+        {
+          "sel": "#btn-report-preview",
+          "w": 177,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-report-export",
+          "w": 360,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-bom-export",
+          "w": 177,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-save",
+          "w": 95,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#plan-name",
+          "w": 360,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "#plan-priority",
+          "w": 176,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "[data-tab=\"furniture\"]",
+          "w": 121,
+          "h": 30,
+          "visible": true
+        }
+      ],
+      "toolsWidth": 370,
+      "toolsScrollWidth": 1037,
+      "tooSmall": [],
+      "targetCount": 31
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "docWidth": 360,
+      "bodyWidth": 360,
+      "overflows": [],
+      "keyTargets": [
+        {
+          "sel": "#btn-report-preview",
+          "w": 162,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-report-export",
+          "w": 330,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-bom-export",
+          "w": 162,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#btn-save",
+          "w": 95,
+          "h": 32,
+          "visible": true
+        },
+        {
+          "sel": "#plan-name",
+          "w": 330,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "#plan-priority",
+          "w": 161,
+          "h": 31,
+          "visible": true
+        },
+        {
+          "sel": "[data-tab=\"furniture\"]",
+          "w": 111,
+          "h": 30,
+          "visible": true
+        }
+      ],
+      "toolsWidth": 340,
+      "toolsScrollWidth": 1037,
+      "tooSmall": [],
+      "targetCount": 31
+    }
+  ],
+  "runtimeErrors": []
+}

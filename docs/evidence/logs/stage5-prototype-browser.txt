@@ -1,0 +1,23 @@
+阶段5 · v0.1.0原型与v1.0.0-rc.1同机计时对照的“原型”侧
+measuredAt=2026-12-17T13:46:14.172Z timezone=Asia/Shanghai node=v24.16.0 platform=win32 cpu=AMD Ryzen 7 7745HX with Radeon Graphics logicalCpus=16
+对照基准：tools/stage5-benchmark.mjs 在 Node 测得默认均衡4候选冷14.86ms/热中位1.29ms/p95 2.02ms；口径见下。
+共同点：同机、同进程内 performance.now()、冷1次、预热后101样本、中位数与p95按排序取值。
+原型热调用每个样本循环200次取均值以避开浏览器performance.now约0.1ms的计时粒度。
+不同点（不可宣称全面更快）：原型只生成一套固定家具模板，不做设备/规则诊断/透明评分/预算/4候选比较，也没有v1的深度校验和确定性候选输出；原型冷调用是首次调用触发JIT，而上述v1默认cold已经包含此前的多组测试调用。因此只比较量级与功能范围。
+{
+  "runtime": "Edge headless 138同机",
+  "measured": {
+    "rooms": 7,
+    "generatedFurniture": 31,
+    "cold": 0.10000000009313226,
+    "median": 0.010499999999301507,
+    "p95": 0.013499999999767169,
+    "min": 0.007999999999301509,
+    "max": 0.022000000000698492,
+    "samples": 101,
+    "iterationsPerSample": 200,
+    "scope": "state.rooms.flatMap(autoLayoutRoom)；不含全量 runAutoLayout 的写回与渲染"
+  }
+}
+
+EXIT_CODE=0

@@ -1,0 +1,20 @@
+▪ 首次启动：规则诊断 0 硬错误 4 建议，评分卡 79.14，四候选与只读观测一致
+  screenshot stage3-desktop.png
+▪ 透明评分卡默认折叠，展开可见公式、归一权重、覆盖组件、安全逐项与空间局限
+  screenshot stage3-score-details.png
+▪ 真实指针从建议定位关联对象：自动回到2D、切换选择并同步属性面板
+  screenshot stage3-locate-issue.png
+▪ 偏好/预算受控改变时，评分卡、候选排序与首选画像真实联动并可撤销
+  screenshot stage3-priority-safety.png
+  screenshot stage3-budget-candidate.png
+▪ 真实指针应用首选候选：只读计算落为文档、保存成功、保持硬约束、可完整撤销
+  screenshot stage3-applied.png
+▪ 硬冲突输入：红色硬错误阻断候选并保留诊断，修复撤销后立即恢复推荐
+  screenshot stage3-hard-conflict.png
+▪ 390px 移动端：诊断/评分/候选卡片可达、无横向溢出、按钮可触发应用并保留全部内容
+  screenshot stage3-mobile-diagnostics.png
+  screenshot stage3-mobile-candidates.png
+
+ALL STAGE 3 BROWSER ACCEPTANCE STEPS PASSED
+
+EXIT_CODE=0

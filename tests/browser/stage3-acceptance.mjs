@@ -102,7 +102,7 @@ await step('首次启动：规则诊断 0 硬错误 4 建议，评分卡 79.14�
   base = await doc();
   baseAdvisor = await advisor();
   // 阶段四发布后应用版本前移；此回归仍核验阶段三的诊断、评分与候选行为。
-  assert.equal(await evaluate('window.__zhiju.version'), '0.4.0');
+  assert.equal(await evaluate('window.__zhiju.version'), '1.0.0-rc.1');
   assert.deepEqual(baseAdvisor.counts, { error: 0, warning: 4, total: 4 });
   assert.equal(baseAdvisor.feasible, true);
   assert.equal(baseAdvisor.evaluation.score, 79.14);

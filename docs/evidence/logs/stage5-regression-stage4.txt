@@ -1,0 +1,25 @@
+▪ 首次启动：就绪度按实际示例重算 10/1/1，旧清单式场景已下线，严格预算默认不误报
+  screenshot stage4-desktop.png
+▪ 预算策略从界面切换：¥50,000 严格预算无解不推荐；仅提示模式明示超支；¥52,000 只列真正预算内候选
+  screenshot stage4-hard-infeasible.png
+  screenshot stage4-soft-warning.png
+  screenshot stage4-hard-feasible.png
+▪ 采纳候选后：文档/保存/就绪度/BOM 同步变化，真实指针操作可撤销
+  screenshot stage4-applied-readiness.png
+▪ 导出前使用中文/特殊字符方案名：离线预览与下载 HTML 同源一致、仅含当前采纳方案且无脚本外链
+  screenshot stage4-report-preview.png
+▪ 真实下载报告 HTML：离线文件与预览内容一致（只忽略生成时间），由当前已采纳文档独立生成
+  screenshot stage4-delivery-applied.png
+▪ 真实下载 BOM CSV：UTF-8 BOM、中文可读、47+ 行明细金额与界面及核心逐分对账
+▪ 预览打开期间方案被撤销/重做：旧预览标为过期，回到快照状态自动清除，不冒称实时一致
+  screenshot stage4-preview-stale.png
+▪ 导出失败反馈：下载或预览抛错时保留方案且给出可读错误，恢复后同一按钮可成功
+  screenshot stage4-export-error.png
+▪ 390px 移动端：就绪度/交付卡片可达、无横向溢出；报告弹层全屏且可关闭
+  screenshot stage4-mobile-readiness.png
+  screenshot stage4-mobile-delivery.png
+  screenshot stage4-mobile-preview.png
+
+ALL STAGE 4 BROWSER ACCEPTANCE STEPS PASSED
+
+EXIT_CODE=0

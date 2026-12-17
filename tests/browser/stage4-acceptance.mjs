@@ -157,7 +157,7 @@ let previewHtml;
 await step('首次启动：就绪度按实际示例重算 10/1/1，旧清单式场景已下线，严格预算默认不误报', async () => {
   base = await doc();
   baseAdvisor = await advisor();
-  assert.equal(await evaluate('window.__zhiju.version'), '0.4.0');
+  assert.equal(await evaluate('window.__zhiju.version'), '1.0.0-rc.1');
   assert.equal(await count('#scenes'), 0);
   assert.equal(await count('#scene-count'), 0);
   assert.equal(baseAdvisor.budgetMode, 'hard');

@@ -235,6 +235,21 @@
     .topbar{gap:7px}
     .save-status{font-size:10.5px;padding:6px 8px}
   }
+  /* 发布候选可访问性修正：13–15 英寸笔记本顶栏改为两排，避免右侧保存/导入等操作藏进滚动带。 */
+  @media (min-width:981px) and (max-width:1560px){
+    .topbar{height:auto;min-height:88px;flex-wrap:wrap;padding:8px 12px;gap:7px}
+    .topbar>.divider{display:none}
+    .brand{order:1}
+    #view-seg{order:2}
+    #save-status{order:3;margin-left:auto}
+    .tools{order:4;flex:1 0 100%;width:100%;padding-bottom:1px}
+    .app{height:calc(100vh - 88px)}
+  }
+  @media (min-width:981px) and (max-width:1180px){
+    .tools{gap:3px}
+    .tools .btn{padding:0 8px;font-size:12px}
+    .tools .divider{margin:0 1px}
+  }
   @media (max-width:980px){
     html,body{height:auto;min-height:100%}
     body{overflow:auto}

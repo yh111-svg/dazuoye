@@ -1,0 +1,24 @@
+智居设计 · 阶段5核心性能基线（可重复脚本）
+measuredAt=2026-12-17T13:39:02.957Z timezone=Asia/Shanghai
+node=v24.16.0 platform=win32 arch=x64 cpu=AMD Ryzen 7 7745HX with Radeon Graphics         logicalCpus=16
+generatorVersion=1.1.0 defaultSeed=zhiju-public-v1 fixtureHash=8477chars
+口径：同进程首次冷调用1次；之后预热；再记录每次 generateCandidates(input, options) 的 performance.now() 毫秒。中位数按排序后中心值；p95为最近秩（ceil(p*n)）。不含模块加载、JSON序列化、浏览器渲染或用户等待。
+目标（阶段5任务）：默认示例首个结果≤1000ms，全部结果≤3000ms。
+
+场景 | 状态 | 候选数 | 冷调用ms | 热调用中位数ms | 最小ms | p95ms | 最大ms | 样本数
+---|---|---:|---:|---:|---:|---:|---:|---:
+默认均衡 / soft / 未设预算 | ok | 4 | 14.86 | 1.29 | 0.86 | 2.02 | 2.08 | 31
+均衡 / hard / ¥50,000（无可行解） | budget-infeasible | 0 | 8.38 | 1.1 | 0.91 | 1.75 | 1.9 | 31
+均衡 / hard / ¥52,000（预算内精简） | ok | 1 | 0.96 | 1.29 | 0.88 | 1.96 | 1.97 | 31
+舒适优先 / soft / 未设预算 | ok | 4 | 1.89 | 1.02 | 0.74 | 1.54 | 1.62 | 31
+8倍规模 / 均衡 / soft / 未设预算 | ok | 4 | 38.04 | 19.23 | 16.88 | 23.9 | 23.9 | 11
+
+[默认均衡 / soft / 未设预算] status=ok seed=zhiju-public-v1 ok=true 超预算=0 候选=comfort:86844元/85.91分/3项；safety:78746元/85.81分/1项；budget:76747元/79.36分/3项；balanced:78647元/79.14分/0项
+[均衡 / hard / ¥50,000（无可行解）] status=budget-infeasible seed=zhiju-public-v1 ok=false 超预算=0 候选=无；排除=balanced:硬预算：该候选合计 ¥78647，较目标预算 ¥50000 高出 ¥28647，未列入可行推荐。、budget:硬预算：按保护规则穷尽可撤项后最低可至 ¥50418，较目标预算 ¥50000 仍高出 ¥418，因此不把该配置包装成可行推荐。、comfort:硬预算：该候选合计 ¥86844，较目标预算 ¥50000 高出 ¥36844，未列入可行推荐。、safety:硬预算：该候选合计 ¥78746，较目标预算 ¥50000 高出 ¥28746，未列入可行推荐。
+[均衡 / hard / ¥52,000（预算内精简）] status=ok seed=zhiju-public-v1 ok=true 超预算=0 候选=budget:51618元/65.14分/23项；排除=balanced:硬预算：该候选合计 ¥78647，较目标预算 ¥52000 高出 ¥26647，未列入可行推荐。、comfort:硬预算：该候选合计 ¥86844，较目标预算 ¥52000 高出 ¥34844，未列入可行推荐。、safety:硬预算：该候选合计 ¥78746，较目标预算 ¥52000 高出 ¥26746，未列入可行推荐。
+[舒适优先 / soft / 未设预算] status=ok seed=zhiju-public-v1 ok=true 超预算=0 候选=comfort:86844元/88.93分/3项；safety:78746元/82.87分/1项；budget:76747元/79.77分/3项；balanced:78647元/79.54分/0项
+[8倍规模 / 均衡 / soft / 未设预算] status=ok seed=zhiju-public-v1 ok=true 超预算=0 候选=safety:629968元/85.81分/8项；comfort:694752元/82.32分/24项；budget:613976元/75.77分/24项；balanced:629176元/75.55分/0项
+
+budgetProtection: devices=light,light_strip,lock,smoke,leak,camera,motion reserve={"diningChairPerDiningRoom":2,"nightstandPerBedroom":1,"wardrobePerBedroom":1,"fridgePerKitchen":1}
+observedScaling: 8x默认均衡热调用中位数约为1x的14.91倍；仅说明本机本输入，不外推任意规模。
+STAGE5 BENCHMARK PASS

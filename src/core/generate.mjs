@@ -342,7 +342,20 @@ export function generateCandidates(input, options = {}) {
       reason: '无法识别预算策略；硬预算模式必须显式指定 budgetMode="hard"。'
     };
   }
-  const normalized = validateDocumentV2(clone(input));
+  // 候选入口也属于导入/API 边界：undefined、循环引用或 BigInt 不能把异常
+  // 抛到界面事件里。先验证原值，不能让 JSON 往返把 Infinity/NaN 洗成 null
+  // （null 恰是“未设预算”的合法值）；通过后再用纯 JSON 快照隔离调用方。
+  let normalized;
+  try {
+    normalized = validateDocumentV2(input);
+    if (normalized.ok) normalized = validateDocumentV2(clone(input));
+  } catch (error) {
+    return {
+      ok: false, status: 'invalid-input', generatorVersion: GENERATOR_VERSION,
+      seed, seedToken, budgetMode, candidates: [], errors: ['输入必须可序列化为 JSON：' + (error?.message || String(error))],
+      reason: '输入无法序列化为 JSON，未生成候选。'
+    };
+  }
   if (!normalized.ok) {
     return {
       ok: false, status: 'invalid-input', generatorVersion: GENERATOR_VERSION,

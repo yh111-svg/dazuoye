@@ -53,10 +53,10 @@ try {
   const response = await send('Page.navigate', { url });
   assert.equal(response.errorText, undefined, JSON.stringify(response));
   for (let i = 0; i < 120; i++) {
-    try { if (await evaluate('window.__zhiju?.version === "0.4.0"')) break; } catch {}
+    try { if (await evaluate('window.__zhiju?.version === "1.0.0-rc.1"')) break; } catch {}
     await sleep(150);
   }
-  assert.equal(await evaluate('window.__zhiju?.version'), '0.4.0', '公网页面未加载 0.4.0');
+  assert.equal(await evaluate('window.__zhiju?.version'), '1.0.0-rc.1', '公网页面未加载 1.0.0-rc.1');
   await sleep(450);
 
   const snap = await evaluate(`(() => {
@@ -76,7 +76,7 @@ try {
   })()`);
   console.log('PUBLIC_SNAPSHOT ' + JSON.stringify(snap));
   assert.equal(snap.title, '智居设计 · 智能家居设计系统');
-  assert.equal(snap.version, '0.4.0');
+  assert.equal(snap.version, '1.0.0-rc.1');
   assert.equal(snap.generatorVersion, '1.1.0');
   assert.equal(snap.budgetMode, 'hard');
   assert.equal(snap.policyEnforced, false);

@@ -49,7 +49,9 @@ let latestAdvisor = null;
 let budgetMode = 'hard';
 let latestDelivery = null;
 let lastPreviewSignature = null;
-const APP_VERSION = '0.4.0';
+// 发布候选标识：功能与自测证据对应 v1 范围，但成员复核、全组试讲与现场答辩
+// 仍是人工门禁，不能由自动化测试代替，因此不把候选写成“已人工验收正式版”。
+const APP_VERSION = '1.0.0-rc.1';
 
 const canvas = $('cv');
 const ctx = canvas.getContext('2d');
