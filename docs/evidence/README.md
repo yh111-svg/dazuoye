@@ -7,7 +7,7 @@
 | S1 项目启动与基线 | [STG-01](STG-01.md)、[线上基线截图](assets/stage1-pages.png) | 2026-12-16 | 仓库/基线字节、Pages HTTP 200、在线渲染截图、文档结构校验 |
 | S2 模块与可靠性 | [STG-02](STG-02.md) | 2026-12-16 | AI 协作助手实现并自测：12 核心单测、14 步真实 Edge/CDP 验收、4 张实测截图；8 项任务 `review`，待责任人复核 |
 | S3 智能规则与候选 | [STG-03](STG-03.md)、[算法实验](algorithms.md)、[原始日志](logs/stage3-experiment.txt) | 2026-12-16 | AI 协作助手实现并自测：30 核心单测（含旧 12）、7 步真实浏览器验收、9 张 stage3 截图；8 项 S3 任务 `review`，待责任人复核 |
-| S4 场景与交付闭环 | [STG-04](STG-04.md)、[可复算实验](logs/stage4-experiment.txt)、`logs/stage4-*`、12 张 `assets/stage4-*.png`、`downloads/` | 2026-12-17 | AI 协作助手实现并自测：58 核心单测（新增28）、9 步真实 Edge/CDP 验收、旧 stage2 14 步/stage3 7 步回归、真实 HTML/CSV 下载与移动端；6 项S4实现任务review、闭环演示任务in_progress（人工试讲待完成） |
+| S4 场景与交付闭环 | [STG-04](STG-04.md)、[可复算实验](logs/stage4-experiment.txt)、`logs/stage4-*`、15 张 `assets/stage4-*.png`、`downloads/` | 2026-12-17 | AI 协作助手实现并自测：58 核心单测（新增28）、9 步真实 Edge/CDP 验收、旧 stage2 14 步/stage3 7 步回归、真实 HTML/CSV 下载与移动端；发布后公网只读烟测通过（v0.4.0、10/1/1、BOM对账、预览实绘、390px），见[公网日志](logs/stage4-online.txt)；6 项S4实现任务review、闭环演示任务in_progress（人工试讲待完成） |
 | S5 全链路与上线 | STG-05（待执行） | — | 待最终回归 |
 | S6 结题答辩 | STG-06（待执行） | — | 黄篁主讲证据/报告/复盘 |
 | 算法实验 | [algorithms.md](algorithms.md)、[原始输出](logs/stage3-experiment.txt)、[可重跑脚本](../../tools/stage3-experiment.mjs) | 2026-12-16 | 偏好×预算真实函数实验与复算；结论与失败边界均公开 |

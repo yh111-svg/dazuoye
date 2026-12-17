@@ -139,4 +139,23 @@ node --test tests/core.test.mjs tests/stage3.test.mjs tests/generate-hard-budget
 
 ## 9. 发布附记
 
-待本轮代码、测试、证据与文档提交推送后，在本节补充实现提交哈希、GitHub Pages 部署/版本/线上浏览器复核结果；未复核前不把本地通过写成线上通过。
+### 9.1 功能发布与 GitHub Pages 构建
+
+- **功能发布提交**：`504957f1a08e3df5fb049798a84e753ff2d22438`（`feat(stage4): 完成场景就绪度、预算保护与离线交付`，父提交 `f10809fdeb25f6a0d1599344f12fe65ca52d8b0c`）。GitHub API 返回 57 个变更文件、+3,152/−84；Git 树哈希 `b775527aba56f5d1da842e2028ece13e48fa0e8b` 与本轮测试通过的本地树一致。
+- **发布路径如实记录**：当时本机 `git push` 连接 `github.com:443` 超时，改由已认证的 GitHub Git Data API 上传规范 Git 对象、创建等价提交并快进 `refs/heads/main`；没有伪造提交或改写历史。随后把同一提交对象写入本地对象库，`main`、`origin/main` 与远端引用对齐为上述哈希，提交树与已验证内容一致。之后的文档与烟测脚本只作交付附记提交，不改运行时代码。
+- **部署已核验**：GitHub Pages API 返回 `status=built`、`html_url=https://yh111-svg.github.io/dazuoye/`、`https_enforced=true`；最新构建的 `commit` 正是 `504957f…`，`duration=27979ms`，`updated_at=2026-12-17T04:20:58Z`，`error.message=null`。公网入口 HTTP 200。
+- **内容同源核对**：禁用缓存的公网抓取与本地逐文件 SHA-256 比较，`index.html`、`src/app.mjs`、`src/core/generate.mjs`、`src/ui/advisor-view.mjs`、`src/ui/delivery-view.mjs`、`src/platform/bom.mjs`、`src/platform/report.mjs`、`src/scenarios/readiness.mjs` 均为 HTTP 200 且内容一致。`src/styles.css` 工作树为 CRLF、线上为 LF；与 `git cat-file blob HEAD:src/styles.css` 的 33,103 字节完全一致。线上运行版本为 `APP_VERSION = '0.4.0'`、`GENERATOR_VERSION = '1.1.0'`。
+
+### 9.2 公网真实浏览器只读烟测
+
+**执行方式**：全新无头 Microsoft Edge 138.0.3351.95 临时配置、独立调试端口 9340，禁用缓存，直接打开 `https://yh111-svg.github.io/dazuoye/`；脚本 [stage4-online-smoke.mjs](../../tests/browser/stage4-online-smoke.mjs)，原始输出 [stage4-online.txt](logs/stage4-online.txt)。脚本仅清理由调用方启动的临时浏览器环境，不修改线上数据；`window.__zhiju` 只读观测，不替代真实 DOM 与截图。
+
+实测 `exit 0`：
+
+- **线上快照**：`version=0.4.0`、生成器 `1.1.0`；默认均衡/未设预算 → 严格模式但 `policyEnforced=false` 不误削，4 个候选；7 房间、31 家具、23 设备；场景就绪度 `ready=10 / partial=1 / not-ready=1`，共 12 项；BOM `ok=true`、统一合计 **¥78,647**、`reconciliation.matchesCore=true`。真实 DOM 显示按钮“就绪与交付”、徽标“10/12 就绪”。
+- **真实交互**：点击“就绪与交付”后右栏出现 12 张场景卡（部分 1、未就绪 1），摘要显示“统一目录合计 ¥78,647”“家具 ¥64,000 · 设备 ¥14,647”“分区 BOM 47 行 / 7 个分区”“金额对账 一致”；在 1600×950 桌面视口，右栏横向溢出为 −10px。页面资源请求没有额外第三方源，无运行时异常、console.error 或资源错误。
+- **报告预览真实可见**：点击“预览方案报告”打开弹层，iframe 高约 808px、正文 6,613 字符、标题为“两室两厅智能住宅示例”，`scripts=0`；截图可见报告标题与摘要（不是仅检查属性）。关闭后不触发任何下载。
+- **390×844 窄屏**：`innerWidth=390`、`documentElement.scrollWidth=390`，右栏宽度/滚动宽度均 390，交付区宽度/滚动宽度均 390；三按钮宽 177/177/360px。截图显示交付摘要、对账、三操作及说明均可达。
+- **真实截图**：[公网交付面板](assets/stage4-online-desktop.png)、[公网报告预览](assets/stage4-online-preview.png)、[公网 390px 交付面板](assets/stage4-online-mobile.png)。本次为只读公网烟测；复杂编辑、真实文件下载及失败路径的完整验收仍由上面的本地禁缓存 Edge 验收覆盖，两者边界不混写。
+
+**仍未完成/不宣称**：四名成员真人复核、独立评审、真实课堂全组演示与黄篁第一次试讲；Firefox/Safari、真实触屏/读屏器、公网并发压力测试；S5 全链路冻结与正式上线标签、S6 答辩材料。AI 发布与烟测不等于人工验收签字。

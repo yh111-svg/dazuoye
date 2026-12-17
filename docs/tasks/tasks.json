@@ -190,7 +190,7 @@
       "id": "S4-P0-02", "stage": "S4", "title": "阶段4闭环验收与第一次全组演示", "role": "P0", "owner": "乔铭宇", "executor": "受项目组指令的AI协作助手（完成自动化闭环验收与证据）；真实全组演示、黄篁试讲及人工复核待完成",
       "reviewer": "何祉瑞（P4独立复核）", "status": "in_progress", "priority": "P0", "due": "2027-01-05",
       "dependsOn": ["S4-P1-01", "S4-P2-01", "S4-P0-01"], "deliverables": ["STG-04证据", "端到端演示与缺陷余项"],
-      "acceptance": "输入→候选→采纳→审查→导出整条路径可用；报告可离线看；黄篁组织第一次试讲并产出改进项。", "evidence": ["docs/evidence/STG-04.md", "docs/handoffs/2026-12-17-stage-04.md"]
+      "acceptance": "输入→候选→采纳→审查→导出整条路径可用；报告可离线看；黄篁组织第一次试讲并产出改进项。", "evidence": ["docs/evidence/STG-04.md", "docs/handoffs/2026-12-17-stage-04.md", "docs/evidence/logs/stage4-online.txt"]
     },
     {
       "id": "S5-P3-01", "stage": "S5", "title": "建立并执行浏览器端到端回归与部署健康检查", "role": "P3", "owner": "黄篁", "executor": "待本人执行",
